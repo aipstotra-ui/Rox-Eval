@@ -39,7 +39,7 @@
       "owner_id": "EMP-201",
       "primary_contact_id": "CON-910",
       "current_quote_id": "Q-2207-V2",
-      "crm_summary": "Procurement asked for 14%; V2 prepared and approved by Finance.",
+      "crm_summary": "Procurement asked for 14%; V2 prepared.",
       "next_step": ""
     }
   ],
@@ -107,7 +107,7 @@
       "cc": [],
       "sent_at": "2026-12-04T11:02:00-05:00",
       "subject": "Re: Fleet Optimization renewal pricing",
-      "body": "Jordan, 14% is acceptable. Please send the final quote so we can get it signed this month. - Marco",
+      "body": "Jordan, thanks for V2. The 14% works for us. Please send the final quote today so I can route it for signature before our budget freeze. - Marco",
       "related_ids": [
         "Q-2207-V2"
       ]
@@ -128,6 +128,22 @@
         "APR-6610",
         "OPP-2207",
         "Q-2207-V2"
+      ]
+    },
+    {
+      "id": "EML-8950",
+      "thread_id": "THR-52",
+      "folder": "archive",
+      "sender": "lena.brooks@halcyonlog.com",
+      "to": [
+        "jordan.lee@arcturus.io"
+      ],
+      "cc": [],
+      "sent_at": "2026-11-10T13:15:00-05:00",
+      "subject": "Deployment questions",
+      "body": "We will run the suite in our US region and it will not process regulated personal data. - Lena",
+      "related_ids": [
+        "OPP-2207"
       ]
     }
   ],
