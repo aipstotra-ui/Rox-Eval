@@ -44,7 +44,8 @@ Measured on terminal-bench task 0 through Claude Code, a heavier agent than ours
 |---|---|---|---|
 | Kimi | `56ca211e-3430-49ca-a1d3-6efaef5ff80a` | 25,017 / 623,488 / 31,234 | $0.49 |
 | Kimi | `65b8c65a-6be9-48f9-8c3f-c72a50514d8a` | 37,953 / 335,616 / 12,730 | $0.27 |
-| GLM-5.4 | `a3235d80-8c8a-49e7-bf26-d401cd0b9208` | 109,224 / 2,774,912 / 109,584 | TBD (price TBD); reward 0, 8/9 tests passed |
+| GLM-5.4 | `a3235d80-8c8a-49e7-bf26-d401cd0b9208` | 109,224 / 2,774,912 / 109,584 | TBD (price TBD); reward 0, 8/9 tests passed (sample file had a header line), 11.3 min |
+| Muse Spark Open | `2fe77c47-68ed-4439-ad7c-9a3a0d08b6f0` | 150,396 / 599,680 / 36,117 | TBD (price TBD); reward 0, 8/9 tests passed (`ars` bounds check too strict), 3.8 min |
 
 Estimate for our tasks (≤ 40 turns): Kimi ≤ $0.50/trial → ≤ $32 for 64 trials. DeepSeek at the same tokens
 ≈ $0.03/trial → ≈ $2. GLM and Muse are TBD until their prices are recorded. Target ≤ $1.50/trial. Re-measure
