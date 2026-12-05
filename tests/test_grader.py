@@ -193,7 +193,7 @@ def test_load_actions_skips_malformed(tmp_path, cases):
     p = tmp_path / "actions.jsonl"
     p.write_text("\n".join([a.model_dump_json() for a in acts] + ["{not json", ""]), encoding="utf-8")
     loaded, notes = G.load_actions(p)
-    assert len(loaded) == len(acts) and len(notes) == 1
+    assert len(loaded) == len(acts) and [n for n in notes if "unparseable" in n] == ["line 6 unparseable"]
     assert G.grade(loaded, e, notes).reward == 1.0
 
 
