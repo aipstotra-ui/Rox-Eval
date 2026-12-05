@@ -108,7 +108,9 @@ def trials(run: dict[str, Any], folder: Path, price: tuple[float, float, float] 
         out.append({
             "run_id": run["run_id"], "model_key": run["model_key"], "config": run["config"],
             "phase": run.get("phase"), "rep": run.get("rep"), "dataset": run.get("dataset"), "task": task,
-            "infra_error": reward is None, "reward": reward, **scores,
+            # a run that stopped on a 429 (agent before the #11 fix) measured the endpoint, not the model
+            "infra_error": reward is None or "Error code: 429" in str(summary.get("api_error", "")),
+            "reward": reward, **scores,
             "decision": md.get("decision"), "failure_tags": md.get("failure_tags"), "category": md.get("group_id"),
             "agent_exit": r.get("agent_caused_exit_reason"),
             **{k: summary.get(k) for k in ("stop_reason", "turns", "tool_calls", "tool_errors", "prompt_tokens",
@@ -137,7 +139,7 @@ def hardest(rows: list[dict[str, Any]], n: int, baselines: Path = RESULTS / "bas
     """
     by_task: dict[str, list[float]] = defaultdict(list)
     for r in rows:
-        if r["config"] == "B" and r["phase"] == "B" and not r["infra_error"]:
+        if r["config"] == "B" and r["phase"] in ("B", "B-retry") and not r["infra_error"]:
             by_task[r["task"]].append(r["reward"])
     passes: dict[str, int] = defaultdict(int)
     if baselines.exists():

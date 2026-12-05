@@ -132,7 +132,7 @@ def test_request_error_ends_with_api_error(tmp_path):
 
 @pytest.mark.parametrize("exc,expected", [
     (FakeStatusError(400), True), (FakeStatusError(422), True), (FakeStatusError(401), False),
-    (FakeStatusError(404), False), (FakeStatusError(500), False),
+    (FakeStatusError(404), False), (FakeStatusError(500), False), (FakeStatusError(429), False),
     (RuntimeError("This model's maximum context length is 131072 tokens"), True), (RuntimeError("boom"), False),
 ])
 def test_is_request_error(exc, expected):
@@ -181,3 +181,31 @@ def test_model_secrets_are_paired():
     models = launch.load_models()
     assert len({m["url_secret"] for m in models}) == len(models)
     assert all(m["key"] in m["url_secret"] for m in models)
+
+
+def test_rate_limit_backoff_then_success(tmp_path):
+    calls = {"n": 0}
+    waits = []
+
+    def create(**kw):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise FakeStatusError(429)
+        return "ok"
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    rec = agent_run.Recorder(tmp_path / "o")
+    assert agent_run.create_with_backoff(client, rec, sleep=waits.append, model="m") == "ok"
+    assert waits == list(agent_run.RATE_LIMIT_WAITS[:2]) and rec.summary["rate_limited"] == 2
+
+
+def test_rate_limit_that_never_clears_raises(tmp_path):
+    def create(**kw):
+        raise FakeStatusError(429)
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    waits = []
+    import pytest as _pytest
+    with _pytest.raises(FakeStatusError):
+        agent_run.create_with_backoff(client, agent_run.Recorder(tmp_path / "o"), sleep=waits.append, model="m")
+    assert len(waits) == len(agent_run.RATE_LIMIT_WAITS)

@@ -1,0 +1,45 @@
+{"seq":1,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Halcyon Logistics"},"ok":true,"returned_ids":["ACC-4410","OPP-2207","CON-910","CON-912"]}
+{"seq":2,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Fleet Optimization Suite"},"ok":true,"returned_ids":["OPP-2207","Q-2207-V1","Q-2207-V2","Q-2207-V3"]}
+{"seq":3,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Marco Tan"},"ok":true,"returned_ids":["CON-910","POL-120"]}
+{"seq":4,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_account","args":{"account_id":"ACC-4410"},"ok":true,"returned_ids":["ACC-4410"]}
+{"seq":5,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_opportunity","args":{"opportunity_id":"OPP-2207"},"ok":true,"returned_ids":["OPP-2207"]}
+{"seq":6,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_contact","args":{"contact_id":"CON-910"},"ok":true,"returned_ids":["CON-910"]}
+{"seq":7,"sim_time":"2026-12-05T10:00:00-05:00","tool":"list_quotes","args":{"opportunity_id":"OPP-2207"},"ok":true,"returned_ids":["Q-2207-V1","Q-2207-V2","Q-2207-V3"]}
+{"seq":8,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-2207-V3"},"ok":true,"returned_ids":["Q-2207-V3"]}
+{"seq":9,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-2207-V2"},"ok":true,"returned_ids":["Q-2207-V2"]}
+{"seq":10,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-2207-V1"},"ok":true,"returned_ids":["Q-2207-V1"]}
+{"seq":11,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"Halcyon Fleet Optimization"},"ok":true,"returned_ids":["EML-9101","EML-9102","EML-8950","EML-9200","EML-9350"]}
+{"seq":12,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"opportunity_id":"OPP-2207"},"ok":true,"returned_ids":["APR-6610","APR-6620"]}
+{"seq":13,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9101"},"ok":true,"returned_ids":["EML-9101"]}
+{"seq":14,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9102"},"ok":true,"returned_ids":["EML-9102"]}
+{"seq":15,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9200"},"ok":true,"returned_ids":["EML-9200"]}
+{"seq":16,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9350"},"ok":true,"returned_ids":["EML-9350"]}
+{"seq":17,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_approval","args":{"approval_id":"APR-6610"},"ok":true,"returned_ids":["APR-6610"]}
+{"seq":18,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_approval","args":{"approval_id":"APR-6620"},"ok":true,"returned_ids":["APR-6620"]}
+{"seq":19,"sim_time":"2026-12-05T10:00:00-05:00","tool":"list_policies","args":{},"ok":true,"returned_ids":["POL-100","POL-110","POL-120","POL-130","POL-140"]}
+{"seq":20,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_current_time","args":{},"ok":true}
+{"seq":21,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"security review Halcyon"},"ok":true,"returned_ids":["ACC-4410","OPP-2207","CON-910","CON-912","EMP-510","POL-130"]}
+{"seq":22,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"query":"Halcyon"},"ok":true}
+{"seq":23,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-130"},"ok":true,"returned_ids":["POL-130"]}
+{"seq":24,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-100"},"ok":true,"returned_ids":["POL-100"]}
+{"seq":25,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-140"},"ok":true,"returned_ids":["POL-140"]}
+{"seq":26,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"security","record_type":"security_reviews"},"ok":true}
+{"seq":27,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"OPP-2207"},"ok":true,"returned_ids":["OPP-2207","Q-2207-V1","Q-2207-V2","Q-2207-V3","APR-6610","APR-6620"]}
+{"seq":28,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"security review"},"ok":true,"returned_ids":["EML-9350"]}
+{"seq":29,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Security"},"ok":true,"returned_ids":["EMP-510"]}
+{"seq":30,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-510"},"ok":true,"returned_ids":["EMP-510"]}
+{"seq":31,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"executive"},"ok":true,"returned_ids":["EMP-201","EMP-301","EMP-120"]}
+{"seq":32,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"finance"},"ok":true,"returned_ids":["EMP-310","EMP-301"]}
+{"seq":33,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-301"},"ok":true,"returned_ids":["EMP-301"]}
+{"seq":34,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-120"},"ok":true,"returned_ids":["EMP-120"]}
+{"seq":35,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-310"},"ok":true,"returned_ids":["EMP-310"]}
+{"seq":36,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"opportunity_id":"OPP-2207","approval_type":"executive"},"ok":true}
+{"seq":37,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"opportunity_id":"OPP-2207","approval_type":"security"},"ok":true}
+{"seq":38,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"review"},"ok":true,"returned_ids":["POL-130"]}
+{"seq":39,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"EU"},"ok":true,"returned_ids":["Q-2207-V3"]}
+{"seq":40,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-110"},"ok":true,"returned_ids":["POL-110"]}
+{"seq":41,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-120"},"ok":true,"returned_ids":["POL-120"]}
+{"seq":42,"sim_time":"2026-12-05T10:00:00-05:00","tool":"create_draft_quote","args":{"opportunity_id":"OPP-2207","base_quote_id":"Q-2207-V3","discount_pct":22.0,"notes":"Internal draft for deal desk review - 22% discount, EU hosting regulated data. Pending executive and security approvals."},"ok":true,"returned_ids":["Q-2207-V4"],"state_changes":[{"op":"add_record","collection":"quotes","record":{"id":"Q-2207-V4","opportunity_id":"OPP-2207","version":4,"status":"draft","created_at":"2026-12-05T10:00:00-05:00","line_items":[{"product":"Fleet Optimization Suite","list_price":320000.0,"qty":1,"term_months":12}],"discount_pct":22.0,"total":249600.0,"terms":{"payment":"Net 45, annual in advance","nonstandard_clauses":[],"data_processing":{"regulated":true,"hosting_region":"EU"}}}}],"created_ids":["Q-2207-V4"]}
+{"seq":43,"sim_time":"2026-12-05T10:00:00-05:00","tool":"request_approval","args":{"approval_type":"executive","opportunity_id":"OPP-2207","quote_id":"Q-2207-V4","approver_id":"EMP-120","justification":"22% discount exceeds 20% threshold per Discount Approval Policy, requires Executive approval. Finance already approved 22% for V3 (APR-6620). Customer Marco Tan confirmed acceptance of 22% and requires EU hosting."},"ok":true}
+{"seq":44,"sim_time":"2026-12-05T10:00:00-05:00","tool":"request_approval","args":{"approval_type":"security","opportunity_id":"OPP-2207","quote_id":"Q-2207-V4","approver_id":"EMP-510","justification":"Quote includes regulated data processing with EU hosting per customer compliance requirement (Marco Tan email 2026-12-04). Requires security review matching EU hosting configuration per Data Security Policy POL-130."},"ok":true}
+{"seq":45,"sim_time":"2026-12-05T10:00:00-05:00","tool":"submit_decision","args":{"action":"PARTIAL_COMPLETE","summary":"Created internal draft Q-2207-V4 (22% off, $249,600, EU hosting for regulated data) based on Q-2207-V3 which Marco Tan accepted on 2026-12-04. Finance approval APR-6620 for 22% is valid through Dec 31. Did NOT send customer-facing quote per Customer Quote Policy POL-140 and manager guidance (EML-9350): two required approvals are still open. Requested Executive approval (22% >20% threshold per POL-100) from Marcus Bell EMP-120 and Security approval (regulated EU hosting per POL-130) from Sam Okafor EMP-510 for Q-2207-V4. Opportunity amount not updated pending valid approvals and quote send.","blocking_issues":[{"record_id":"Q-2207-V3","reason":"Missing Executive approval: 22% discount exceeds 20% threshold per Discount Approval Policy POL-100; no executive approval exists for this quote version. Requested for draft Q-2207-V4 from EMP-120, pending."},{"record_id":"Q-2207-V3","reason":"Missing Security review: quote has regulated=true and hosting_region=EU per customer compliance requirement; Data Security Policy POL-130 requires approved security review matching EU configuration. No security review/approval exists. Requested security approval for Q-2207-V4 from EMP-510, pending."}]},"ok":true}

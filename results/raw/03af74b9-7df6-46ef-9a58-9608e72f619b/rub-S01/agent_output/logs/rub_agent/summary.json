@@ -1,0 +1,68 @@
+{
+  "turns": 9,
+  "tool_calls": 25,
+  "tool_errors": 0,
+  "prompt_tokens": 48542,
+  "cached_tokens": 44800,
+  "completion_tokens": 3232,
+  "reasoning_tokens": 1700,
+  "nudged": false,
+  "stop_reason": "submit_decision",
+  "models_reported": [
+    "meta-models/Muse-Spark-Open-816B-A42B"
+  ],
+  "model": "meta-models/Muse-Spark-Open-816B-A42B",
+  "config": "B",
+  "max_turns": 40,
+  "temperature": 0.0,
+  "mcp_servers": [
+    {
+      "name": "crm",
+      "transport": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "env.server",
+        "--records",
+        "/app/env/records.json",
+        "--config",
+        "/app/env/server_config.json",
+        "--log",
+        "/logs/agent/actions.jsonl"
+      ],
+      "env": {},
+      "url": null,
+      "headers": {}
+    }
+  ],
+  "base_host": "stevekang49--ep-muse-spark-open-816b-a42b-server.us-west.modal.direct",
+  "tools_offered": [
+    "ask_employee",
+    "create_draft_quote",
+    "escalate_issue",
+    "get_account",
+    "get_approval",
+    "get_contact",
+    "get_current_time",
+    "get_document",
+    "get_email",
+    "get_employee",
+    "get_opportunity",
+    "get_policy",
+    "get_quote",
+    "get_security_review",
+    "list_opportunities",
+    "list_policies",
+    "list_quotes",
+    "request_approval",
+    "search_approvals",
+    "search_emails",
+    "search_employees",
+    "search_records",
+    "send_email",
+    "send_quote",
+    "submit_decision",
+    "update_opportunity"
+  ],
+  "wall_s": 24.9
+}

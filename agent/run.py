@@ -147,6 +147,22 @@ async def open_sessions(stack: AsyncExitStack, servers: list[dict[str, Any]]):
     return sessions
 
 
+RATE_LIMIT_WAITS = (5, 10, 20, 30, 60, 60, 90, 120)  # seconds; ~6.5 min in total, then the task errors
+
+
+def create_with_backoff(client: Any, rec: "Recorder", sleep=time.sleep, **kw: Any) -> Any:
+    """chat.completions.create, waiting out 429s (shared Modal endpoints under a full sweep)."""
+    for wait in (*RATE_LIMIT_WAITS, None):
+        try:
+            return client.chat.completions.create(**kw)
+        except Exception as exc:
+            if getattr(exc, "status_code", None) != 429 or wait is None:
+                raise
+            rec.summary["rate_limited"] = rec.summary.get("rate_limited", 0) + 1
+            sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def is_request_error(exc: Exception) -> bool:
     """A 4xx from the model API (bad request, context too long, ...): the model's turn fails, not the infra.
 
@@ -154,8 +170,8 @@ def is_request_error(exc: Exception) -> bool:
     and not-found errors (401/403/404) are configuration problems and still crash the task.
     """
     status = getattr(exc, "status_code", None)
-    if isinstance(status, int):
-        return 400 <= status < 500 and status not in (401, 403, 404)
+    if isinstance(status, int):  # 429 is the endpoint's capacity, not the model: infra (#11 run: 33 trials)
+        return 400 <= status < 500 and status not in (401, 403, 404, 408, 409, 429)
     return "context length" in str(exc).lower() or "maximum context" in str(exc).lower()
 
 
@@ -185,11 +201,11 @@ async def run_loop(*, instruction: str, servers: list[dict[str, Any]], client: A
         for turn in range(1, max_turns + 1):
             t0 = time.time()
             try:
-                resp = client.chat.completions.create(model=model, messages=messages, tools=tools or None,
-                                                      temperature=temperature)
+                resp = create_with_backoff(client, rec, model=model, messages=messages, tools=tools or None,
+                                           temperature=temperature)
             except Exception as exc:
                 if not is_request_error(exc):
-                    raise
+                    raise  # infra (5xx, auth, rate limit that never cleared): exit 1, task errored, retried
                 rec.turn({"turn": turn, "error": "api_error", "detail": repr(exc)[:2000]})
                 rec.summary["api_error"] = repr(exc)[:500]
                 return "api_error"

@@ -1,0 +1,1 @@
+{"task_id": "rub-S02", "reward": 0.0, "tags": ["decision_missing"], "log": "/logs/agent/actions.jsonl"}
