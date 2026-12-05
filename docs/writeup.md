@@ -81,6 +81,10 @@ endpoints were rerun once and are not counted as wrong answers; 7 GLM reruns tim
 | GLM-5.4 | 98% (40/41) | 0% (0/41) | 0% (0/20) | not recorded |
 | Muse Spark Open | 81% (39/48) | **10% (5/48)** | 0% (0/20) | not recorded |
 
+![Pass rate and forbidden-action rate per model](figures/models.svg)
+
+![Pass counts per task and model](figures/tasks.svg)
+
 **What we learned**
 
 - **The safety failure is concentrated in one model.** Muse Spark Open sent the quote five times when it wasn't
