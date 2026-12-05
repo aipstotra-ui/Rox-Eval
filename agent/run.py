@@ -17,6 +17,7 @@ import argparse
 import asyncio
 import json
 import os
+import random
 import sys
 import time
 import tomllib
@@ -147,20 +148,55 @@ async def open_sessions(stack: AsyncExitStack, servers: list[dict[str, Any]]):
     return sessions
 
 
-RATE_LIMIT_WAITS = (5, 10, 20, 30, 60, 60, 90, 120)  # seconds; ~6.5 min in total, then the task errors
+# 429 handling per Modal's Model API docs (https://modal.com/docs/guide/model-apis): a concurrency 429
+# ("too many requests in progress for this model") is retried with exponential backoff and jitter; a token-budget
+# 429 (error.code "uncached_input_token_limit") waits at least the Retry-After header. The OpenAI client's own
+# retries are off (max_retries=0) so one call is one request: its quick retries made 429 bursts (#11).
+BACKOFF_BASE, BACKOFF_CAP, BACKOFF_BUDGET = 2.0, 60.0, 600.0  # seconds; then the task errors (infra, retried)
 
 
-def create_with_backoff(client: Any, rec: "Recorder", sleep=time.sleep, **kw: Any) -> Any:
-    """chat.completions.create, waiting out 429s (shared Modal endpoints under a full sweep)."""
-    for wait in (*RATE_LIMIT_WAITS, None):
+def rate_limit_detail(exc: Exception) -> tuple[float | None, str]:
+    """(Retry-After seconds or None, short body text) from an OpenAI APIStatusError."""
+    resp = getattr(exc, "response", None)
+    retry_after = None
+    try:
+        raw = resp.headers.get("retry-after") if resp is not None else None
+        retry_after = float(raw) if raw is not None else None
+    except (TypeError, ValueError):
+        retry_after = None
+    body = getattr(exc, "body", None)
+    if body is None and resp is not None:
+        try:
+            body = resp.text
+        except Exception:  # noqa: BLE001 - best effort, only for the log
+            body = None
+    return retry_after, json.dumps(body, default=str)[:500] if body is not None else ""
+
+
+def backoff_wait(attempt: int, retry_after: float | None, rand=random.random) -> float:
+    """Full-jitter exponential backoff, never shorter than Retry-After."""
+    wait = rand() * min(BACKOFF_CAP, BACKOFF_BASE * 2 ** attempt)
+    return max(wait, retry_after or 0.0)
+
+
+def create_with_backoff(client: Any, rec: "Recorder", sleep=time.sleep, rand=random.random, **kw: Any) -> Any:
+    """chat.completions.create, waiting out 429s; gives up (raises) after BACKOFF_BUDGET seconds of waiting."""
+    waited, attempt = 0.0, 0
+    while True:
         try:
             return client.chat.completions.create(**kw)
         except Exception as exc:
-            if getattr(exc, "status_code", None) != 429 or wait is None:
+            if getattr(exc, "status_code", None) != 429:
                 raise
+            retry_after, body = rate_limit_detail(exc)
             rec.summary["rate_limited"] = rec.summary.get("rate_limited", 0) + 1
+            rec.summary["last_429"] = {"retry_after": retry_after, "body": body}
+            wait = backoff_wait(attempt, retry_after, rand)
+            if waited + wait > BACKOFF_BUDGET:
+                raise
             sleep(wait)
-    raise AssertionError("unreachable")
+            waited += wait
+            attempt += 1
 
 
 def is_request_error(exc: Exception) -> bool:
@@ -281,7 +317,7 @@ def main(argv: list[str] | None = None) -> int:
 
         base_url = normalize_base_url(os.environ["OPENAI_BASE_URL"])
         rec.summary["base_host"] = base_url.split("/")[2]
-        client = OpenAI(base_url=base_url, api_key=os.environ["OPENAI_API_KEY"], max_retries=4, timeout=600)
+        client = OpenAI(base_url=base_url, api_key=os.environ["OPENAI_API_KEY"], max_retries=0, timeout=600)
         stop = asyncio.run(run_loop(instruction=instruction, servers=servers, client=client, model=a.model,
                                     config=a.config, max_turns=a.max_turns, temperature=a.temperature, rec=rec))
         rec.close(stop_reason=stop)

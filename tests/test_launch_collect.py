@@ -63,3 +63,11 @@ def test_hardest_ranks_by_mean_reward_then_baselines(tmp_path):
             _row("rub-S01", 0.5), _row("rub-R01", 0.5), _row("rub-N01", 0.5),
             {**_row("rub-X01", 0.0), "phase": "C", "config": "C"}]  # config C rows don't count
     assert collect.hardest(rows, 3, base) == ["rub-R02", "rub-N01", "rub-S01"]
+
+
+def test_per_model_inflight_stays_under_modal_cap():
+    cap = launch.max_inflight()
+    assert cap < 16  # Modal: 16 concurrent requests per model per workspace
+    assert launch.per_run_concurrency(8, 2, cap) * 2 <= cap
+    assert launch.per_run_concurrency(None, 1, cap) == 5
+    assert launch.per_run_concurrency(50, 1, cap) == cap

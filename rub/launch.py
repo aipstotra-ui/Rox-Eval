@@ -29,6 +29,15 @@ def load_models(path: Path = MODELS) -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8"))["models"]
 
 
+def max_inflight(path: Path = MODELS) -> int:
+    return int(json.loads(path.read_text(encoding="utf-8")).get("max_inflight_per_model", 12))
+
+
+def per_run_concurrency(requested: int | None, count: int, cap: int) -> int:
+    """Concurrency for each of `count` runs so one model never has more than `cap` requests in flight."""
+    return max(1, min(requested or 5, cap // max(count, 1)))
+
+
 def select(models: list[dict[str, Any]], keys: str | None) -> list[dict[str, Any]]:
     if not keys:
         return models
@@ -91,8 +100,9 @@ def main(argv: list[str] | None = None) -> int:
     failed = 0
     for m in select(load_models(), a.models):
         label = f"{a.label}-{m['key']}-{a.config}" if a.label else None
+        conc = per_run_concurrency(a.concurrency, a.count, max_inflight())
         cmd = command(m, dataset=a.dataset, tasks=a.tasks, config=a.config, label=label, agent=a.agent,
-                      max_turns=a.max_turns, task_ids=a.task_ids, count=a.count, concurrency=a.concurrency)
+                      max_turns=a.max_turns, task_ids=a.task_ids, count=a.count, concurrency=conc)
         print(" ".join(cmd))
         if a.dry_run:
             continue

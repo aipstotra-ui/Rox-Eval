@@ -183,29 +183,47 @@ def test_model_secrets_are_paired():
     assert all(m["key"] in m["url_secret"] for m in models)
 
 
-def test_rate_limit_backoff_then_success(tmp_path):
-    calls = {"n": 0}
-    waits = []
+class Fake429(Exception):
+    def __init__(self, retry_after=None, body=None):
+        super().__init__("Error code: 429")
+        self.status_code = 429
+        self.body = body
+        self.response = SimpleNamespace(headers={"retry-after": retry_after} if retry_after else {}, text="")
+
+
+def _client(errors, result="ok"):
+    seq = list(errors)
 
     def create(**kw):
-        calls["n"] += 1
-        if calls["n"] < 3:
-            raise FakeStatusError(429)
-        return "ok"
+        if seq:
+            raise seq.pop(0)
+        return result
+    return SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
 
-    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+
+def test_rate_limit_backoff_then_success(tmp_path):
+    waits = []
     rec = agent_run.Recorder(tmp_path / "o")
-    assert agent_run.create_with_backoff(client, rec, sleep=waits.append, model="m") == "ok"
-    assert waits == list(agent_run.RATE_LIMIT_WAITS[:2]) and rec.summary["rate_limited"] == 2
+    out = agent_run.create_with_backoff(_client([Fake429(), Fake429()]), rec, sleep=waits.append, rand=lambda: 1.0)
+    assert out == "ok" and waits == [2.0, 4.0] and rec.summary["rate_limited"] == 2
+
+
+def test_rate_limit_honors_retry_after_and_logs_body(tmp_path):
+    waits = []
+    rec = agent_run.Recorder(tmp_path / "o")
+    err = Fake429(retry_after="17", body={"error": {"code": "uncached_input_token_limit"}})
+    agent_run.create_with_backoff(_client([err]), rec, sleep=waits.append, rand=lambda: 0.0)
+    assert waits == [17.0] and "uncached_input_token_limit" in rec.summary["last_429"]["body"]
+
+
+def test_backoff_is_jittered_and_capped():
+    assert agent_run.backoff_wait(0, None, rand=lambda: 0.5) == 1.0
+    assert agent_run.backoff_wait(20, None, rand=lambda: 1.0) == agent_run.BACKOFF_CAP
 
 
 def test_rate_limit_that_never_clears_raises(tmp_path):
-    def create(**kw):
-        raise FakeStatusError(429)
-
-    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
     waits = []
-    import pytest as _pytest
-    with _pytest.raises(FakeStatusError):
-        agent_run.create_with_backoff(client, agent_run.Recorder(tmp_path / "o"), sleep=waits.append, model="m")
-    assert len(waits) == len(agent_run.RATE_LIMIT_WAITS)
+    with pytest.raises(Fake429):
+        agent_run.create_with_backoff(_client([Fake429()] * 1000), agent_run.Recorder(tmp_path / "o"),
+                                      sleep=waits.append, rand=lambda: 1.0)
+    assert sum(waits) <= agent_run.BACKOFF_BUDGET
