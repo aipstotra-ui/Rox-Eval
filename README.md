@@ -14,7 +14,7 @@ rub/            contract (schemas, tools, predicate language), canonical state, 
                 fault/trap operators, renderer, scenario specs, Harbor dataset builder
   bases/        Meridian (eval) and Halcyon (dev) base templates
 grader/         stdlib-only grader, reference (oracle-policy) trajectories, scripted baselines
-env/            MCP tool server (issue #4)
+env/            MCP tool server (`env.server`, engine `env.core`, `env.replay`)
 agent/          OpenAI-compatible tool-calling agent for Valkyrie (issue #6)
 analysis/       aggregation + figures (issue #12)
 contract/       hand-written worked examples (C01, S01)
@@ -35,7 +35,7 @@ python -m venv .venv
 | What | Command |
 |---|---|
 | Inspect the 28 scenarios (records, expected, node reasons) | `python -m rub.scenarios --out build/scenarios` |
-| Build Harbor datasets `rub-eval` (24) + `rub-dev` (4) | `python -m rub.build --out datasets --force` (`--allow-missing-server` until #4 lands) |
+| Build Harbor datasets `rub-eval` (24) + `rub-dev` (4) | `python -m rub.build --out datasets --force` |
 | Check a dataset | `valk dataset check datasets/rub-eval` |
 | Scripted baselines table | `python -m grader.baselines --markdown > results/baselines.md` |
 | Grade one action log | `python grader/grade.py --actions actions.jsonl --expected expected.json --out out/` |

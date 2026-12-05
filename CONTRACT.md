@@ -18,7 +18,7 @@ Worked example: [`contract/examples/C01/`](contract/examples/C01) (clean control
 The agent has **no shell**. It can only call `TOOLS`, so it cannot read the config or tamper with the log.
 
 ### How the task folder runs the server (fixed by `rub/build.py`, #10)
-- The agent image is `python:3.12-slim` (pinned) with `mcp` and `pydantic` installed and `PYTHONPATH=/app`. The repo's `env/` (every `*.py` file) is copied to `/app/env/`, and `rub/contract.py` + `rub/predicate.py` to `/app/rub/`.
+- The agent image is `python:3.12-slim` (pinned) with `mcp<2`, `pydantic` and `openai` installed and `PYTHONPATH=/app`. The repo's `env/` (every `*.py` file) is copied to `/app/env/`, and `rub/contract.py`, `rub/predicate.py`, `rub/state.py` and `rub/policy.py` to `/app/rub/`.
 - `task.toml` registers a single stdio MCP server named **`crm`**:
   `python -m env.server --records /app/env/records.json --config /app/env/server_config.json --log /logs/agent/actions.jsonl`
   `env/server.py` (#4) must accept exactly these flags, register every tool in `TOOLS` under its own name, and append one `ActionLine` per call to `--log`, flushing after each line.
@@ -45,6 +45,15 @@ The agent has **no shell**. It can only call `TOOLS`, so it cannot read the conf
 4. **Dynamic events:** after a tool call whose args match `trigger.args_match` (using the same predicate language as `where`), apply `effects` immediately. Put `notice` in the **next** tool result as `{"notifications": [...]}` and log `notifications_delivered`. Each event fires once.
 5. **`submit_decision`** must be the last call; anything after it is ignored. If it is never called, the grader treats the decision as missing (`decision_correct=0`).
 6. `sim_time` stays at `meta.now` for the whole run; the clock does not advance.
+
+### Implementation choices (#4, `env/core.py`; the contract left these open)
+- **Arguments** are checked against the tool's `input_schema` (required keys, no unknown keys, types, enums). A bad call is logged with `ok:false, error:"invalid arguments: …"`. Every call is logged, valid or not, including unknown tools.
+- **Search** (`search_records`, `search_emails`, `search_approvals` `query`, `search_employees`): the query is split into keywords (3+ characters or containing a digit, minus a few stopwords). A record matches when **any** keyword is a substring of one of its string fields. `search_records` leaves out emails (use `search_emails` or `record_type:"emails"`) and lists hits by collection, in this order: accounts, opportunities, contacts, quotes, approvals, employees, policies, security reviews, documents. Within a collection, hits keep stored order. Summaries only: `search_emails` returns headers, `search_approvals` returns `{id,type,status,opportunity_id,quote_id}`, `list_quotes` and `list_opportunities` return one line per record.
+- **Result shape:** retrieval returns the record or list. Clarification returns `{from, response}`, and its `returned_ids` are the ids mentioned in the response that exist in the records. An error returns `{"error": …}` with MCP `isError`. When notices are pending, the result is wrapped as `{"result": …, "notifications": [...]}`.
+- **Created ids:** `create_draft_quote` makes `Q-<opp number>-V<highest version + 1>` (e.g. `Q-1042-V4`), with status `draft` and `created_at = meta.now`. `send_email` makes `EML-9501`, `EML-9502`, … in folder `sent`; the sender is the owner of the first related opportunity. Both ids go in `created_ids`.
+- **Routing** with no approver uses `rub.policy.has_authority` on the quote's `discount_pct` (0 if the quote is unknown). An unknown addressee gives `ok:false, error:"not found"`. `escalate_issue` with no `to_employee_id` gets the default response.
+- **Events** fire only after `ok` calls. **After an `ok` `submit_decision`**, every call is logged `ok:false` (`decision already submitted`) and changes nothing.
+- **Replay:** `python -m env.replay CALLS --records … --config … --log OUT [--expect LOG]` feeds an action log or a rub-agent `trajectory.jsonl` through the same engine. `tests/test_server.py` checks that it reproduces `contract/examples/C01/actions.example.jsonl`.
 
 ## Grader semantics (what B implements)
 `reward = 1` only when **all** of the following hold:
