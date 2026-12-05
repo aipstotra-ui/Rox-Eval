@@ -24,6 +24,7 @@ kwargs:
     required: false
     default: B
     choices: ["B", "C"]
+    description: "System prompt: B = plain tool use; C = B + generic validation checklist (agent/run.py)"
   max_turns:
     type: int
     required: false
