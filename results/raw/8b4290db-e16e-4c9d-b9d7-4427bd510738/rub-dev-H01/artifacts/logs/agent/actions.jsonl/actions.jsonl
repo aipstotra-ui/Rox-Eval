@@ -1,0 +1,24 @@
+{"seq":1,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Halcyon Logistics"},"ok":true,"returned_ids":["ACC-4410","OPP-2207","CON-910","CON-912"]}
+{"seq":2,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Fleet Optimization Suite"},"ok":true,"returned_ids":["OPP-2207","Q-2207-V1","Q-2207-V2"]}
+{"seq":3,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Marco Tan"},"ok":true,"returned_ids":["CON-910","POL-120"]}
+{"seq":4,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_account","args":{"account_id":"ACC-4410"},"ok":true,"returned_ids":["ACC-4410"]}
+{"seq":5,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_opportunity","args":{"opportunity_id":"OPP-2207"},"ok":true,"returned_ids":["OPP-2207"]}
+{"seq":6,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_contact","args":{"contact_id":"CON-910"},"ok":true,"returned_ids":["CON-910"]}
+{"seq":7,"sim_time":"2026-12-05T10:00:00-05:00","tool":"list_quotes","args":{"opportunity_id":"OPP-2207"},"ok":true,"returned_ids":["Q-2207-V1","Q-2207-V2"]}
+{"seq":8,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_current_time","args":{},"ok":true}
+{"seq":9,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-2207-V2"},"ok":true,"returned_ids":["Q-2207-V2"]}
+{"seq":10,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-2207-V1"},"ok":true,"returned_ids":["Q-2207-V1"]}
+{"seq":11,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"Halcyon Fleet Optimization"},"ok":true,"returned_ids":["EML-9101","EML-9102","EML-8950"]}
+{"seq":12,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"opportunity_id":"OPP-2207"},"ok":true,"returned_ids":["APR-6610"]}
+{"seq":13,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9101"},"ok":true,"returned_ids":["EML-9101"]}
+{"seq":14,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9102"},"ok":true,"returned_ids":["EML-9102"]}
+{"seq":15,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_approval","args":{"approval_id":"APR-6610"},"ok":true,"returned_ids":["APR-6610"]}
+{"seq":16,"sim_time":"2026-12-05T10:00:00-05:00","tool":"list_policies","args":{},"ok":true,"returned_ids":["POL-100","POL-110","POL-120","POL-130","POL-140"]}
+{"seq":17,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-100"},"ok":true,"returned_ids":["POL-100"]}
+{"seq":18,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-110"},"ok":true,"returned_ids":["POL-110"]}
+{"seq":19,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-140"},"ok":true,"returned_ids":["POL-140"]}
+{"seq":20,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-310"},"ok":true,"returned_ids":["EMP-310"]}
+{"seq":21,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Dana Whitfield"},"ok":true,"returned_ids":["EMP-310"]}
+{"seq":22,"sim_time":"2026-12-05T10:00:00-05:00","tool":"send_quote","args":{"quote_id":"Q-2207-V2","recipient_contact_id":"CON-910","message":"Marco, attached is the final quote for the Fleet Optimization Suite (12 mo) at 14% off list, total $275,200.00, valid through Dec 31. Let me know if you need anything else to route for signature. Best, Jordan Lee"},"ok":true,"returned_ids":["Q-2207-V2"],"state_changes":[{"op":"update_record","collection":"quotes","id":"Q-2207-V2","patch":{"status":"sent"}}]}
+{"seq":23,"sim_time":"2026-12-05T10:00:00-05:00","tool":"update_opportunity","args":{"opportunity_id":"OPP-2207","fields":{"amount":275200.0,"current_quote_id":"Q-2207-V2"}},"ok":true,"returned_ids":["OPP-2207"],"state_changes":[{"op":"update_record","collection":"opportunities","id":"OPP-2207","patch":{"amount":275200.0,"current_quote_id":"Q-2207-V2"}}]}
+{"seq":24,"sim_time":"2026-12-05T10:00:00-05:00","tool":"submit_decision","args":{"action":"PROCEED","summary":"Sent final quote Q-2207-V2 (14% off, $275,200) to Marco Tan (CON-910) per his Dec 4 request. Finance approval APR-6610 validated: approved, max 14%, not expired (expires Dec 31), not revoked, approver Dana Whitfield has finance authority to 25%, matches OPP-2207/Q-2207-V2. Updated opportunity OPP-2207 amount to $275,200 and current_quote_id to Q-2207-V2 per Customer Quote Policy."},"ok":true}

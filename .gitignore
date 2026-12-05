@@ -39,7 +39,8 @@ modal.toml
 
 # ---- Generated benchmark artifacts (rebuild with `python -m rub.build` / `python -m rub.scenarios`)
 datasets/rub-*/
-results/raw/
+results/raw/**/*.zip
+results/raw/.*.part/
 run-output/
 jobs/
 trials/
