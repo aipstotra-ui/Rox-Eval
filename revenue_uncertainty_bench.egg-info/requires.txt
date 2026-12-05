@@ -1,0 +1,8 @@
+pydantic>=2.7
+mcp<2,>=1.0
+openai>=1.40
+
+[dev]
+pytest>=8
+jsonschema>=4
+valkyrie-sdk>=0.46
