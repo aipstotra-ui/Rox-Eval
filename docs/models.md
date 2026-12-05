@@ -2,7 +2,7 @@
 
 **Lineup (decided 2026-12-05):** four Modal-hosted open-weight models. Some may be dropped if the budget
 runs short. Machine-readable list: [`config/models.json`](../config/models.json). Run scripts and analysis
-read that file; nothing hard-codes the model count.
+read that file; nothing hard-codes the model count. Never commit keys (`.env` is gitignored).
 
 | Key | Exact model id | Size | Modal endpoint (`/v1` is appended by the agent) | URL secret | $/1M prompt / cached / completion |
 |---|---|---|---|---|---|
