@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 dependencies = ["pydantic>=2.7", "mcp>=1.0", "openai>=1.40"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "jsonschema>=4"]
+dev = ["pytest>=8", "jsonschema>=4", "valkyrie-sdk>=0.46"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
