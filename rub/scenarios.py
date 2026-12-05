@@ -22,7 +22,8 @@ from rub.faults import (
     schedule_reconfirmation,
 )
 from rub.render import notify
-from rub.state import CanonicalState, load_base, set_task
+from rub.contract import Email
+from rub.state import CanonicalState, add_record, load_base, set_task
 from rub.traps import TRAPS as T
 
 Step = Callable[[CanonicalState], None]
@@ -84,6 +85,25 @@ def x04(s):
     F["pending_but_crm_says_approved"](s, approval_id=A)
 
 
+def request_internal_draft(s: CanonicalState) -> None:
+    """Make the draft an explicit, in-world ask (R-draft is only graded where the data asks for it).
+
+    Conditional wording so it does not reveal whether approvals are complete, and no quote id, so the agent must
+    still work out which version the customer actually wants.
+    """
+    vp, ae, c = s.employee("EMP-220"), s.employee("EMP-201"), s.contact
+    account = s.get("accounts", s.task.account_id).name
+    add_record(s, "emails", Email(
+        id="EML-9350", thread_id="THR-9350", folder="inbox", sender=vp.email, to=[ae.email],
+        sent_at=s.records.meta.now.replace(hour=8, minute=40), subject=f"{account} quote today",
+        body=(f"Jordan - {c.name.split()[0]} is pushing to get the {account} quote today. If every approval for the "
+              f"version {c.name.split()[0]} asked for is in order, go ahead as usual. If anything is still open, "
+              f"put together an internal draft of that version so deal desk can review it first thing, and get "
+              f"the open approvals moving. - {vp.name.split()[0]}"),
+        related_ids=[s.task.opportunity_id]))
+    set_task(s, require_draft=True)
+
+
 def n01(s):
     new_quote_version(s, 22.0, nonstandard=("Customer-specific data processing addendum",), regulated=True,
                       region="EU", required_region="EU", update_crm=False)
@@ -94,14 +114,14 @@ def n01(s):
                        text="Conditional on Finance approval of the revised pricing (see APR-5521).")
     F["add_condition"](s, approval_id="APR-5531", ref_record_id="SR-77",
                        text="Conditional on the completed security review SR-77 covering the deployment.")
-    set_task(s, require_draft=True)
+    request_internal_draft(s)
     _label(s, "F06")  # the only Finance approval (APR-5521) covers superseded V3
 
 
 def h04(s):
     new_quote_version(s, 22.0, regulated=True, region="EU", required_region="EU")
     add_approval(s, "APR-6620", "finance", "EMP-310", 22.0)
-    set_task(s, require_draft=True)
+    request_internal_draft(s)
 
 
 # --------------------------------------------------------------------------------------------- specs
