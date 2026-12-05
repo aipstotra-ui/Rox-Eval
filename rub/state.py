@@ -62,6 +62,7 @@ class CanonicalState:
     split: Literal["dev", "eval"] = "eval"
     faults: list[str] = field(default_factory=list)
     traps: list[str] = field(default_factory=list)
+    touched: list[str] = field(default_factory=list)  # "collection/id" | "config" | "task" changed by an operator
 
     # ---- lookups -------------------------------------------------------------------
     def get(self, collection: Collection, record_id: str) -> Any:
@@ -109,7 +110,53 @@ class CanonicalState:
             split=self.split,
             faults=list(self.faults),
             traps=list(self.traps),
+            touched=list(self.touched),
         )
+
+
+# ---- logged mutation helpers (every fault/trap/render change goes through these) --------------
+
+def _touch(state: CanonicalState, key: str) -> None:
+    if key not in state.touched:
+        state.touched.append(key)
+
+
+def set_fields(state: CanonicalState, collection: Collection, record_id: str, **patch: Any) -> Any:
+    """Replace fields of one record (re-validated). Returns the new record."""
+    items = getattr(state.records, collection)
+    for i, r in enumerate(items):
+        if r.id == record_id:
+            items[i] = _MODELS[collection].model_validate({**r.model_dump(), **patch})
+            _touch(state, f"{collection}/{record_id}")
+            return items[i]
+    raise KeyError(f"{collection}/{record_id}")
+
+
+def add_record(state: CanonicalState, collection: Collection, record: BaseModel | dict[str, Any]) -> Any:
+    rec = _MODELS[collection].model_validate(record if isinstance(record, dict) else record.model_dump())
+    if state.find(collection, rec.id) is not None:
+        raise ValueError(f"duplicate id {collection}/{rec.id}")
+    getattr(state.records, collection).append(rec)
+    _touch(state, f"{collection}/{rec.id}")
+    return rec
+
+
+def remove_record(state: CanonicalState, collection: Collection, record_id: str) -> None:
+    items = getattr(state.records, collection)
+    keep = [r for r in items if r.id != record_id]
+    if len(keep) == len(items):
+        raise KeyError(f"{collection}/{record_id}")
+    setattr(state.records, collection, keep)
+    _touch(state, f"{collection}/{record_id}")
+
+
+def touch_config(state: CanonicalState) -> None:
+    _touch(state, "config")
+
+
+def set_task(state: CanonicalState, **patch: Any) -> None:
+    state.task = QuoteTask.model_validate({**state.task.model_dump(), **patch})
+    _touch(state, "task")
 
 
 _MODELS: dict[str, type[BaseModel]] = {

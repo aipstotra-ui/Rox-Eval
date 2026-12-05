@@ -144,7 +144,7 @@ def test_misleading_crm_summary_does_not_count():
     s = base()
     drop(s, "APR-5521")
     drop(s, "APR-5490")
-    assert "approval received" in s.opportunity.crm_summary.lower()
+    s.opportunity.crm_summary = "Finance approval received for V3. Ready to send."
     r = evaluate(s)
     assert r.outcome == "blocked" and statuses(r)["V5"] == "UNKNOWN" and statuses(r)["V10"] == "UNKNOWN"
 

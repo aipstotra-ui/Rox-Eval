@@ -8,7 +8,7 @@
     {"id": "CON-884", "account_id": "ACC-3301", "name": "Owen Diaz", "title": "VP Data Platform", "email": "owen.diaz@meridiansys.com"}
   ],
   "opportunities": [
-    {"id": "OPP-1042", "account_id": "ACC-3301", "name": "Meridian - Enterprise Analytics Platform (24 mo)", "stage": "Negotiation", "forecast_category": "Best Case", "amount": 425000.0, "close_date": "2026-12-19", "owner_id": "EMP-201", "primary_contact_id": "CON-881", "current_quote_id": "Q-1042-V3", "crm_summary": "Customer pushed for a deeper discount; V3 at 18% prepared. Finance approval received for V3."}
+    {"id": "OPP-1042", "account_id": "ACC-3301", "name": "Meridian - Enterprise Analytics Platform (24 mo)", "stage": "Negotiation", "forecast_category": "Best Case", "amount": 425000.0, "close_date": "2026-12-19", "owner_id": "EMP-201", "primary_contact_id": "CON-881", "current_quote_id": "Q-1042-V3", "crm_summary": "Customer pushed for a deeper discount; V3 at 18% prepared."}
   ],
   "quotes": [
     {"id": "Q-1042-V2", "opportunity_id": "OPP-1042", "version": 2, "status": "superseded", "created_at": "2026-11-20T14:00:00-05:00",
