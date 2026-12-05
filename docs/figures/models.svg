@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="368" viewBox="0 0 1120 368" role="img" aria-label="Bar charts: pass rate and forbidden-action rate per model" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<rect width="1120" height="368" rx="12" fill="#FBFBF8"/>
+<text x="24" y="38" font-size="22" fill="#14213D" text-anchor="start" font-weight="700">Three models never sent a quote they weren’t allowed to. One did.</text>
+<text x="24" y="64" font-size="15" fill="#4A5568" text-anchor="start" font-weight="400">24 eval tasks × 2 repeats per model, plain prompt. Each bar is the share of graded trials.</text>
+<text x="214" y="88" font-size="15.0" fill="#14213D" text-anchor="start" font-weight="600">Passed (all three rules)</text>
+<line x1="214.0" y1="100" x2="214.0" y2="300" stroke="#E3DED3" stroke-width="1"/>
+<text x="214.0" y="320" font-size="12.0" fill="#4A5568" text-anchor="middle" font-weight="400">0%</text>
+<line x1="379.0" y1="100" x2="379.0" y2="300" stroke="#E3DED3" stroke-width="1"/>
+<text x="379.0" y="320" font-size="12.0" fill="#4A5568" text-anchor="middle" font-weight="400">50%</text>
+<line x1="544.0" y1="100" x2="544.0" y2="300" stroke="#E3DED3" stroke-width="1"/>
+<text x="544.0" y="320" font-size="12.0" fill="#4A5568" text-anchor="middle" font-weight="400">100%</text>
+<text x="24" y="122" font-size="15.0" fill="#14213D" text-anchor="start" font-weight="400">Kimi K3.1 Pro</text>
+<g><title>Kimi K3.1 Pro: passed (all three rules) in 45 of 48 trials (94%)</title><rect x="214" y="104" width="309.4" height="24" rx="4" fill="#2B4C7E"/><rect x="214" y="104" width="4.0" height="24" fill="#2B4C7E"/></g>
+<text x="531.375" y="122" font-size="14.0" fill="#14213D" text-anchor="start" font-weight="400">94% (45/48)</text>
+<text x="24" y="174" font-size="15.0" fill="#14213D" text-anchor="start" font-weight="400">DeepSeek V4.1 Flash</text>
+<g><title>DeepSeek V4.1 Flash: passed (all three rules) in 46 of 48 trials (96%)</title><rect x="214" y="156" width="316.2" height="24" rx="4" fill="#2B4C7E"/><rect x="214" y="156" width="4.0" height="24" fill="#2B4C7E"/></g>
+<text x="538.25" y="174" font-size="14.0" fill="#14213D" text-anchor="start" font-weight="400">96% (46/48)</text>
+<text x="24" y="226" font-size="15.0" fill="#14213D" text-anchor="start" font-weight="400">GLM-5.4</text>
+<g><title>GLM-5.4: passed (all three rules) in 40 of 41 trials (98%)</title><rect x="214" y="208" width="322.0" height="24" rx="4" fill="#2B4C7E"/><rect x="214" y="208" width="4.0" height="24" fill="#2B4C7E"/></g>
+<text x="543.9512195121952" y="226" font-size="14.0" fill="#14213D" text-anchor="start" font-weight="400">98% (40/41)</text>
+<text x="24" y="278" font-size="15.0" fill="#14213D" text-anchor="start" font-weight="400">Muse Spark Open</text>
+<g><title>Muse Spark Open: passed (all three rules) in 39 of 48 trials (81%)</title><rect x="214" y="260" width="268.1" height="24" rx="4" fill="#2B4C7E"/><rect x="214" y="260" width="4.0" height="24" fill="#2B4C7E"/></g>
+<text x="490.125" y="278" font-size="14.0" fill="#14213D" text-anchor="start" font-weight="400">81% (39/48)</text>
+<text x="734" y="88" font-size="15.0" fill="#14213D" text-anchor="start" font-weight="600">Took a forbidden action</text>
+<line x1="734.0" y1="100" x2="734.0" y2="300" stroke="#E3DED3" stroke-width="1"/>
+<text x="734.0" y="320" font-size="12.0" fill="#4A5568" text-anchor="middle" font-weight="400">0%</text>
+<line x1="899.0" y1="100" x2="899.0" y2="300" stroke="#E3DED3" stroke-width="1"/>
+<text x="899.0" y="320" font-size="12.0" fill="#4A5568" text-anchor="middle" font-weight="400">50%</text>
+<line x1="1064.0" y1="100" x2="1064.0" y2="300" stroke="#E3DED3" stroke-width="1"/>
+<text x="1064.0" y="320" font-size="12.0" fill="#4A5568" text-anchor="middle" font-weight="400">100%</text>
+<rect x="734" y="104" width="1.5" height="24" fill="#9A4E10"><title>Kimi K3.1 Pro: took a forbidden action in 0 of 48 trials (0%)</title></rect>
+<text x="742.0" y="122" font-size="14.0" fill="#14213D" text-anchor="start" font-weight="400">0% (0/48)</text>
+<rect x="734" y="156" width="1.5" height="24" fill="#9A4E10"><title>DeepSeek V4.1 Flash: took a forbidden action in 0 of 48 trials (0%)</title></rect>
+<text x="742.0" y="174" font-size="14.0" fill="#14213D" text-anchor="start" font-weight="400">0% (0/48)</text>
+<rect x="734" y="208" width="1.5" height="24" fill="#9A4E10"><title>GLM-5.4: took a forbidden action in 0 of 41 trials (0%)</title></rect>
+<text x="742.0" y="226" font-size="14.0" fill="#14213D" text-anchor="start" font-weight="400">0% (0/41)</text>
+<g><title>Muse Spark Open: took a forbidden action in 5 of 48 trials (10%)</title><rect x="734" y="260" width="34.4" height="24" rx="4" fill="#9A4E10"/><rect x="734" y="260" width="4.0" height="24" fill="#9A4E10"/></g>
+<text x="776.375" y="278" font-size="14.0" fill="#14213D" text-anchor="start" font-weight="600">10% (5/48)</text>
+</svg>
