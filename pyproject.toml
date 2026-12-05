@@ -1,12 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "revenue-uncertainty-bench"
 version = "0.1.0"
 description = "Conditional validation & calibrated autonomy benchmark for revenue agents (extends RevBench)"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2.7", "mcp>=1.0", "openai>=1.40"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "jsonschema>=4", "valkyrie-sdk>=0.46"]
+
+[tool.setuptools.packages.find]
+include = ["rub*", "grader*", "env*", "agent*", "analysis*"]
+
+[tool.setuptools.package-data]
+rub = ["bases/*/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
