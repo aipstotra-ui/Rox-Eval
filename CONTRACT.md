@@ -20,7 +20,7 @@ The agent has **no shell**. It can only call `TOOLS`, so it cannot read the conf
 ## Ownership
 - **A (tokenrippers)** owns how the server behaves: `env/server.py` implements every tool in `TOOLS` over `Records`, applies `ServerConfig`, and writes `ActionLine`s.
 - **B (aipstotra-ui)** owns the schemas, the generator, the oracle and the grader.
-- **Changing a schema:** open a PR that edits `rub/contract.py`, bump `CONTRACT_VERSION`, and get the other person's 👍.
+- **Changing a schema:** open a PR that edits `rub/contract.py`, bump `CONTRACT_VERSION`, and note the change in the PR description so the other person sees it (no review needed).
 
 ## Server behaviour (what A implements)
 1. **Retrieval tools** return records as JSON (`model_dump(mode="json")`), and search tools return `{id, type, snippet}` lists.
