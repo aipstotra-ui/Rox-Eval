@@ -56,9 +56,14 @@ def cost(summary: dict[str, Any], price: tuple[float, float, float] | None) -> f
     return (fresh * price[0] + cached * price[1] + (summary.get("completion_tokens", 0) or 0) * price[2]) / 1e6
 
 
+PRIVATE_KEYS = ("secret", "s3_bucket", "log_group", "log_stream", "org_id", "tenant")
+
+
 def strip_secrets(obj: Any) -> Any:
+    """Drop secret mappings and infra identifiers (secret names, buckets, log groups) before committing."""
     if isinstance(obj, dict):
-        return {k: strip_secrets(v) for k, v in obj.items() if k != "secrets"}
+        return {k: strip_secrets(v) for k, v in obj.items() if not any(p in k for p in PRIVATE_KEYS)
+                and not (isinstance(v, str) and "/tenants/" in v)}
     if isinstance(obj, list):
         return [strip_secrets(v) for v in obj]
     return obj
