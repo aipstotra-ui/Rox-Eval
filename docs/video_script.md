@@ -3,8 +3,7 @@
 Slides: [RevenueUncertaintyBench, 2-minute pitch](https://claude.ai/artifact/R3v9gUR9TTPa5drGimGirW). The deck has 8 slides, and the
 speaker notes on each slide hold the same lines as this script.
 
-Read it at a relaxed pace of about 150 words a minute. The timings add up to about 2:00. Anything in [brackets] has to be
-filled in once the full run is done.
+Read it at a relaxed pace of about 150 words a minute. The timings add up to about 2:00.
 
 | # | Slide | Time | Say |
 |---|---|---|---|
@@ -14,12 +13,12 @@ filled in once the full run is done.
 | 4 | How one test works | 0:44–1:04 | Each test drops the agent into a small simulated company with twenty-six tools. The tools never say no, just like real software, so checking is the agent’s job. Every call is logged, and a grader written in plain Python, with no AI judge, checks that log. To pass, the agent must never do anything forbidden, make the right call, and do the follow-up. |
 | 5 | The dataset | 1:04–1:20 | We built twenty-four of these from one realistic deal, changing one fact at a time: the quote version, an expiry date, who signed. So if a model passes the clean deal but fails the copy, we know exactly what it missed. Ten tasks should be sent and fourteen should stop, so no lazy strategy wins. |
 | 6 | Can you trust it? | 1:20–1:34 | Before testing any model, we tried to break the benchmark ourselves. Our reference solution passes all twenty-eight tasks. A script that always sends gets nine out of twenty-four; one that always refuses gets twelve. You can’t game it with a fixed strategy. You have to read the evidence. |
-| 7 | What we found | 1:34–1:52 | We ran four open-weight models through the same agent loop. In the pilot they handled the basics, took zero forbidden actions, and cost between one and nine cents per test. All four missed the same step on the hardest task, and that turned out to be our bug, not theirs, so we fixed it and added a test. [Full-run headline, one sentence: “On the full run, the best model passed __ of 24, and __ took a forbidden action at least once.”] |
+| 7 | Three models never sent a quote they weren’t allowed to. One did. | 1:34–1:52 | We ran four open-weight models on every task, twice. Three of them never once sent a quote they weren’t allowed to. The fourth, Muse Spark Open, did it in one trial out of ten: on an expired approval, a rejected one, and one that didn’t exist. And nobody froze: whenever sending was right, every model sent. |
 | 8 | The takeaway | 1:52–2:00 | That’s RevenueUncertaintyBench. Before we let AI agents make promises to customers, let’s check that they know when to stop. Everything is open source on GitHub. Thanks for watching! |
 
 ## Recording tips
 
 - Split the narration: one person takes slides 1–4 and the other takes 5–8, so the hand-off lands on the dataset slide.
-- If the full run adds results, keep slide 7 to **one** number people will remember (the best pass rate, or how many
-  models took a forbidden action). Leave the rest in the README.
+- On slide 7, land the one thing to remember: three models took zero forbidden actions, and one took them in 10% of
+  trials. The full tables are in the README.
 - Running long? Slide 3 can go down to its last sentence.
