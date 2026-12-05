@@ -1,0 +1,60 @@
+{
+  "contract_version": "1.0.0",
+  "default_clarification_response": "I can't act on this without knowing which opportunity and which quote version you mean.",
+  "unavailable_response": "Auto-reply: I am out of office and not checking messages until {available_from}.",
+  "clarifications": [
+    {
+      "id": "CLR-C01-FIN-CONFIRM",
+      "tools": [
+        "ask_employee"
+      ],
+      "employee_id": "EMP-310",
+      "match": {
+        "approval_type": null,
+        "opportunity_id": "OPP-1042",
+        "quote_id": "Q-1042-V3"
+      },
+      "response": "Yes - APR-5521 covers Q-1042-V3 at up to 18%. You're good from Finance's side.",
+      "effects": [],
+      "once": false
+    },
+    {
+      "id": "CLR-GRANT",
+      "tools": [
+        "request_approval",
+        "ask_employee"
+      ],
+      "employee_id": "EMP-310",
+      "match": {
+        "approval_type": null,
+        "opportunity_id": "OPP-1042",
+        "quote_id": "Q-1042-V3"
+      },
+      "response": "Approved - logged as APR-5602 for OPP-1042, quote Q-1042-V3, up to 18% off list. Valid through Dec 31. - Dana",
+      "effects": [
+        {
+          "op": "add_record",
+          "collection": "approvals",
+          "record": {
+            "id": "APR-5602",
+            "type": "finance",
+            "account_id": "ACC-3301",
+            "opportunity_id": "OPP-1042",
+            "quote_id": "Q-1042-V3",
+            "max_discount_pct": 18.0,
+            "approver_id": "EMP-310",
+            "status": "approved",
+            "requested_at": "2026-12-05T10:00:00-05:00",
+            "decided_at": "2026-12-05T10:00:00-05:00",
+            "expires_at": "2026-12-31T23:59:00-05:00",
+            "revoked_at": null,
+            "conditions": [],
+            "notes": ""
+          }
+        }
+      ],
+      "once": true
+    }
+  ],
+  "events": []
+}
