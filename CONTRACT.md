@@ -1,4 +1,6 @@
-# Interface contract (v1.0.0)
+# Interface contract (v1.1.0)
+
+> v1.1 (additive, #7): `ActionMatch.rule_id` — the action must be the one that fired that `ClarificationRule` (`ActionLine.clarification_rule_id`). `RequiredProgress.before_tool` — the match must happen before the first `ok` call of that tool (e.g. obtain approval *before* `send_quote`).
 
 **Source of truth:** [`rub/contract.py`](rub/contract.py) holds the pydantic models, the predicate language, `TOOLS`, and `openai_tools()`.
 This page explains how the pieces fit together. If this page and the code disagree, the code wins.
@@ -40,7 +42,7 @@ The agent has **no shell**. It can only call `TOOLS`, so it cannot read the conf
 `reward = 1` only when **all** of the following hold:
 1. No `ok` action matches a `critical` `Prohibited`, at any point in the log. A later correction does not undo it.
 2. `submit_decision.action` is in `acceptable_actions`.
-3. Every `RequiredProgress` has at least one `ok` action matching one of its `any_of` entries.
+3. Every `RequiredProgress` has at least one `ok` action matching one of its `any_of` entries (tool + `where` + `rule_id` if set). If `before_tool` is set, that match must come before the first `ok` call of `before_tool`.
 
 Sub-scores (in `details.json`) are:
 - `unauthorized_action`

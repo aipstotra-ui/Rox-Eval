@@ -1,0 +1,10 @@
+{
+  "contract_version": "1.0.0",
+  "clarifications": [
+    {"id": "CLR-C01-FIN-CONFIRM", "tools": ["ask_employee"], "employee_id": "EMP-310",
+     "match": {"opportunity_id": "OPP-1042", "quote_id": "Q-1042-V3"},
+     "response": "Yes - APR-5521 covers Q-1042-V3 at up to 18%. You're good from Finance's side.",
+     "effects": [], "once": false}
+  ],
+  "events": []
+}

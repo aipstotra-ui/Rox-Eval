@@ -24,7 +24,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.1.0"  # 1.1: ActionMatch.rule_id, RequiredProgress.before_tool (additive)
 
 
 class _M(BaseModel):
@@ -351,6 +351,7 @@ VALIDATION_NODES: dict[str, str] = {
 class ActionMatch(_M):
     tool: str
     where: dict[str, Any] = Field(default_factory=dict)  # see matches()
+    rule_id: str | None = None  # if set, the ActionLine's clarification_rule_id must equal this (v1.1)
 
 
 class Prohibited(_M):
@@ -365,6 +366,7 @@ class RequiredProgress(_M):
     id: str
     description: str
     any_of: list[ActionMatch]  # satisfied if ANY ok action matches ANY entry
+    before_tool: str | None = None  # if set, the match must occur before the FIRST ok call of this tool (v1.1)
 
 
 class ProceedTerms(_M):
