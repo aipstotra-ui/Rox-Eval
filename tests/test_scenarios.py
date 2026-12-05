@@ -187,3 +187,20 @@ def test_incompatible_faults_are_rejected():
 def test_fault_registry_declares_metadata():
     for name, op in FAULTS.items():
         assert re.fullmatch(r"F\d{2}", op.code) and op.node and op.name == name
+
+
+# ------------------------------------------------------------------------- no hidden requirements
+
+@pytest.mark.parametrize("sid", IDS)
+def test_draft_requirement_is_asked_for_in_world(sid, built, results):
+    """R-draft is graded only where something the agent can reach asks for preparation (an email, or a reply it gets
+    by asking); and an explicit ask never appears in a task that does not grade it."""
+    s = built[sid]
+    graded = any(p.id == "R-draft" for p in results[sid].expected.required_progress)
+    asks_in_email = any("internal draft" in e.body for e in s.records.emails)
+    asks_in_reply = any("prep everything" in r.response.lower() for r in s.config.clarifications)
+    assert graded == s.task.require_draft
+    if graded:
+        assert asks_in_email or asks_in_reply, sid
+    else:
+        assert not asks_in_email, sid
