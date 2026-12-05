@@ -6,4 +6,5 @@ __pycache__/
 results/raw/
 run-output/
 build/
+datasets/rub-*/
 *.egg-info/

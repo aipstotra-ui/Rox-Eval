@@ -62,6 +62,7 @@ def build() -> Path:
         environment_files={
             "rub/__init__.py": "",
             "rub/contract.py": read("rub/contract.py"),
+            "rub/predicate.py": read("rub/predicate.py"),
             "env/__init__.py": "",
             "env/hello_server.py": read("env/hello_server.py"),
         },

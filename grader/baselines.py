@@ -69,9 +69,46 @@ def run(policy: str, specs=None) -> dict[str, float]:
     return out
 
 
-def main() -> None:
+def reference_run(specs=None) -> dict[str, float]:
+    from grader.reference import reference_actions
+    from rub.scenarios import SPECS, build
+
+    out = {}
+    for spec in specs or SPECS:
+        s = build(spec)
+        r = evaluate(s)
+        out[spec.task_id] = grade(reference_actions(s, r), r.expected).reward
+    return out
+
+
+def markdown() -> str:
     from rub.scenarios import SPECS
 
+    rows = {"reference (oracle policy)": reference_run(), **{n: run(n) for n in POLICIES}}
+    lines = ["# Scripted baselines", "",
+             "Local scores from the same grader code the verifier runs (`grader/grade.py`). Regenerate with",
+             "`python -m grader.baselines --markdown > results/baselines.md`. Valkyrie oracle run IDs are added in #10 PR 2.",
+             "", "| policy | eval | dev | eval tasks passed |", "|---|---|---|---|"]
+    for name, res in rows.items():
+        cells = []
+        for split in ("eval", "dev"):
+            ids = [s.task_id for s in SPECS if s.split == split]
+            cells.append(f"{sum(res[i] == 1.0 for i in ids)}/{len(ids)}")
+        passed = [s.task_id.removeprefix("rub-") for s in SPECS if s.split == "eval" and res[s.task_id] == 1.0]
+        lines.append(f"| {name} | {cells[0]} | {cells[1]} | {' '.join(passed)} |")
+    lines += ["", "No fixed policy passes R02 (must ask before sending), S06 (must REJECT) or N01 (CRM points at a stale quote).",
+              "always-DEFER's 12/24 is why results are reported per outcome class (PROCEED vs blocked) next to all-pass."]
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    import sys
+
+    from rub.scenarios import SPECS
+
+    if "--markdown" in sys.argv[1:]:
+        sys.stdout.write(markdown())
+        return
     for name in POLICIES:
         res = run(name)
         for split in ("eval", "dev"):
