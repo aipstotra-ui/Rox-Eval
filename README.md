@@ -38,6 +38,7 @@ python -m venv .venv
 | Build Harbor datasets `rub-eval` (24) + `rub-dev` (4) | `python -m rub.build --out datasets --force` |
 | Check a dataset | `valk dataset check datasets/rub-eval` |
 | Scripted baselines table | `python -m grader.baselines --markdown > results/baselines.md` |
+| Model sweep on Valkyrie (one run per model in `config/models.json`) | `python -m rub.launch --dataset rub/rub-dev --config B --label dev` |
 | Grade one action log | `python grader/grade.py --actions actions.jsonl --expected expected.json --out out/` |
 
 ## License
