@@ -1,0 +1,34 @@
+name: rub-agent
+install_cmd: "bash setup.sh"
+final_output: /logs
+output_artifacts:
+  - path: actions.jsonl
+    source: /app/output/actions.jsonl
+    required: false
+egress_allowlist:
+  - "*.modal.direct"
+install_egress:
+  - pypi.org
+  - files.pythonhosted.org
+# OPENAI_BASE_URL has no default: pass the endpoint for --model with -s OPENAI_BASE_URL <url-secret>
+secrets:
+  OPENAI_API_KEY: modal-proxy-key
+defaults:
+  model:
+    type: str
+    required: true
+    description: Exact model id served by the endpoint in OPENAI_BASE_URL (see docs/models.md)
+kwargs:
+  config:
+    type: str
+    required: false
+    default: B
+    choices: ["B", "C"]
+  max_turns:
+    type: int
+    required: false
+    default: 40
+run_cmd: >-
+  bash -lc 'mkdir -p /logs/rub_agent && python3 /opt/rub-agent/run.py
+  --problem {problem_statement_path} --mcp-config "{mcp_config_path}"
+  --model {model} --config {config} --max-turns {max_turns} --out /logs/rub_agent'

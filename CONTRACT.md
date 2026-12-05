@@ -12,7 +12,7 @@ Worked example: [`contract/examples/C01/`](contract/examples/C01) (clean control
 |---|---|---|---|---|
 | `records.json` (`Records`) | generator (B) | MCP server | **only via tools** | `/app/env/records.json` |
 | `server_config.json` (`ServerConfig`) | generator (B) | MCP server | **never** | `/app/env/server_config.json` |
-| `actions.jsonl` (`ActionLine` per line) | MCP server (A) | grader (B) | no | `/logs/agent/actions.jsonl` (path to be confirmed in #2) |
+| `actions.jsonl` (`ActionLine` per line) | MCP server (A) | grader (B) | no | `/logs/agent/actions.jsonl` (confirmed in #2: task `artifacts` keep their absolute path in the verifier; see [docs/valkyrie.md](docs/valkyrie.md)) |
 | `expected.json` (`Expected`) | oracle (B) | grader (B) | **never** (lives in `tests/`) | `/tests/expected.json` |
 
 The agent has **no shell**. It can only call `TOOLS`, so it cannot read the config or tamper with the log.

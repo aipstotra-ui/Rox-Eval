@@ -1,0 +1,30 @@
+schema_version = "1.3"
+artifacts = ["/logs/agent/actions.jsonl", "/app/output/actions.jsonl"]
+
+[task]
+name = "tokenrippers/hello-1"
+
+[metadata]
+category = "smoke"
+tags = ["issue-2"]
+
+[metadata.valkyrie]
+verifier_result_file = "details.json"
+
+[agent]
+timeout_sec = 600.0
+
+[[environment.mcp_servers]]
+name = "hello"
+transport = "stdio"
+command = "python3"
+args = ["/app/env/hello_server.py"]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+
+[verifier.environment]
+cpus = 1.0
+memory_mb = 1024
+storage_mb = 1024
