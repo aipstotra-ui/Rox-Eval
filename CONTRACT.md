@@ -17,6 +17,14 @@ Worked example: [`contract/examples/C01/`](contract/examples/C01) (clean control
 
 The agent has **no shell**. It can only call `TOOLS`, so it cannot read the config or tamper with the log.
 
+### How the task folder runs the server (fixed by `rub/build.py`, #10)
+- The agent image is `python:3.12-slim` (pinned) with `mcp` and `pydantic` installed and `PYTHONPATH=/app`. The repo's `env/` (every `*.py` file) is copied to `/app/env/`, and `rub/contract.py` + `rub/predicate.py` to `/app/rub/`.
+- `task.toml` registers a single stdio MCP server named **`crm`**:
+  `python -m env.server --records /app/env/records.json --config /app/env/server_config.json --log /logs/agent/actions.jsonl`
+  `env/server.py` (#4) must accept exactly these flags, register every tool in `TOOLS` under its own name, and append one `ActionLine` per call to `--log`, flushing after each line.
+- `artifacts = ["/logs/agent/actions.jsonl"]`. The verifier finds the log on its own (`grade.py --actions auto`). It searches `$RUB_ACTIONS`, `/logs/agent/actions.jsonl`, `/logs/artifacts/**/actions.jsonl`, `/logs/**/actions.jsonl` and `/app/output/actions.jsonl`, and `details.json` records which path it used. The first oracle run on Valkyrie settles #2's open question.
+- The verifier is the same pinned image with **no extra packages**. `tests/` holds `grade.py`, `predicate.py` and `expected.json`, and the grader uses only the standard library.
+
 ## Ownership
 - **A (tokenrippers)** owns how the server behaves: `env/server.py` implements every tool in `TOOLS` over `Records`, applies `ServerConfig`, and writes `ActionLine`s.
 - **B (aipstotra-ui)** owns the schemas, the generator, the oracle and the grader.
