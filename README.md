@@ -115,6 +115,12 @@ Before testing any model we tried to break it ourselves.
 
 Full baseline table: [`results/baselines.md`](results/baselines.md).
 
+## Frozen eval set
+
+All reported eval runs use **`rub/rub-eval@3`** (Valkyrie tag `frozen`, digest `6d1334fb2f1e`, 24 tasks), built from
+main at `91f88e3` plus the #11 tool-server fix; dev set `rub/rub-dev@3`. Oracle 28/28 on both. Run ids and
+downloaded outputs: [`results/runs.md`](results/runs.md), `results/raw/`. No eval-set edits after the freeze.
+
 ## Results
 
 **Models** (open-weight, hosted on Modal, called through the same agent loop at temperature 0): Kimi K3.1 Pro,

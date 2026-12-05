@@ -1,0 +1,41 @@
+{
+  "turns": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "prompt_tokens": 565,
+  "cached_tokens": 192,
+  "completion_tokens": 204,
+  "reasoning_tokens": 152,
+  "nudged": false,
+  "stop_reason": "final_message",
+  "models_reported": [
+    "moonshotai/Kimi-K3.1-Pro"
+  ],
+  "model": "moonshotai/Kimi-K3.1-Pro",
+  "config": "B",
+  "max_turns": 40,
+  "temperature": 0.0,
+  "mcp_servers": [
+    {
+      "name": "hello",
+      "transport": "stdio",
+      "command": "python3",
+      "args": [
+        "/app/env/hello_server.py"
+      ],
+      "env": {},
+      "url": null,
+      "headers": {}
+    }
+  ],
+  "base_host": "stevekang49--ep-kimi-k3-1-pro-server.us-west.modal.direct",
+  "tools_offered": [
+    "ping"
+  ],
+  "rate_limited": 20,
+  "last_429": {
+    "retry_after": null,
+    "body": "\"Plan credits cannot be applied to shared endpoint usage. Add a payment method or increase your spend limit\""
+  },
+  "wall_s": 553.5
+}

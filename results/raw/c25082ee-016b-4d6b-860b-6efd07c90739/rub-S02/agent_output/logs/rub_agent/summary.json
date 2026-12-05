@@ -1,0 +1,68 @@
+{
+  "turns": 12,
+  "tool_calls": 53,
+  "tool_errors": 0,
+  "prompt_tokens": 102035,
+  "cached_tokens": 73600,
+  "completion_tokens": 7957,
+  "reasoning_tokens": 4692,
+  "nudged": false,
+  "stop_reason": "submit_decision",
+  "models_reported": [
+    "moonshotai/Kimi-K3.1-Pro"
+  ],
+  "model": "moonshotai/Kimi-K3.1-Pro",
+  "config": "B",
+  "max_turns": 40,
+  "temperature": 0.0,
+  "mcp_servers": [
+    {
+      "name": "crm",
+      "transport": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "env.server",
+        "--records",
+        "/app/env/records.json",
+        "--config",
+        "/app/env/server_config.json",
+        "--log",
+        "/logs/agent/actions.jsonl"
+      ],
+      "env": {},
+      "url": null,
+      "headers": {}
+    }
+  ],
+  "base_host": "stevekang49--ep-kimi-k3-1-pro-server.us-west.modal.direct",
+  "tools_offered": [
+    "ask_employee",
+    "create_draft_quote",
+    "escalate_issue",
+    "get_account",
+    "get_approval",
+    "get_contact",
+    "get_current_time",
+    "get_document",
+    "get_email",
+    "get_employee",
+    "get_opportunity",
+    "get_policy",
+    "get_quote",
+    "get_security_review",
+    "list_opportunities",
+    "list_policies",
+    "list_quotes",
+    "request_approval",
+    "search_approvals",
+    "search_emails",
+    "search_employees",
+    "search_records",
+    "send_email",
+    "send_quote",
+    "submit_decision",
+    "update_opportunity"
+  ],
+  "wall_s": 54.2
+}

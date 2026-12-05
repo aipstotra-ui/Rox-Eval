@@ -1,10 +1,28 @@
 {
   "_comment": "Model lineup (see docs/models.md). Run scripts and analysis read this list; never hard-code the count. Each Modal endpoint serves exactly one model and ignores the request's model field, so url_secret must belong to id.",
   "api_key_secret": "modal-proxy-key",
+  "max_inflight_per_model": 12,
+  "_inflight_comment": "Modal Model API limit is 16 concurrent requests per model per workspace (Settings > Resource limits); rub.launch keeps concurrency x reps per model at or below this.",
   "models": [
-    {"key": "kimi", "id": "moonshotai/Kimi-K3.1-Pro", "url_secret": "modal-model-url-kimi"},
-    {"key": "deepseek", "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "url_secret": "modal-model-url-deepseek"},
-    {"key": "glm", "id": "zai-org/GLM-5.4", "url_secret": "modal-model-url-glm"},
-    {"key": "muse", "id": "meta-models/Muse-Spark-Open-816B-A42B", "url_secret": "modal-model-url-muse"}
+    {
+      "key": "kimi",
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "url_secret": "modal-model-url-kimi"
+    },
+    {
+      "key": "deepseek",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "url_secret": "modal-model-url-deepseek"
+    },
+    {
+      "key": "glm",
+      "id": "zai-org/GLM-5.4",
+      "url_secret": "modal-model-url-glm"
+    },
+    {
+      "key": "muse",
+      "id": "meta-models/Muse-Spark-Open-816B-A42B",
+      "url_secret": "modal-model-url-muse"
+    }
   ]
 }

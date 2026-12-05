@@ -35,6 +35,8 @@ TYPE_NAME = {"accounts": "account", "contacts": "contact", "opportunities": "opp
              "security_reviews": "security_review", "documents": "document"}
 STOPWORDS = {"the", "and", "for", "with", "from", "that", "this", "are", "was", "has", "have", "about", "into",
              "what", "which", "who", "any", "all", "our", "your"}
+# No clarification rule matched, but the request names a real opportunity and quote: a neutral "no answer yet".
+ACK_RESPONSE = "Received. I'll look into it, but I can't give you an answer on this right now."
 FIRST_EMAIL_NUM = 9501  # sent emails: EML-9501, EML-9502, ... (generators use 92xx/93xx/94xx)
 
 GET_TOOLS = {  # tool -> (collection, id arg)
@@ -332,7 +334,13 @@ class Env:
         rule = next((r for r in self.config.clarifications if self._rule_fits(r, tool, addressee, args, supplied)),
                     None)
         if rule is None:
-            return self._reply(addressee, self.config.default_clarification_response, info)
+            known = self.records.all_ids()
+            identified = (any(i in known and i.startswith("OPP-") for i in supplied)
+                          and any(i in known and i.startswith("Q-") for i in supplied))
+            # The contract's default text says the request was not identified; saying that to a request that
+            # names a real opportunity and quote would be a false signal (#11 pilot). Neither reply grants anything.
+            return self._reply(addressee, ACK_RESPONSE if identified else self.config.default_clarification_response,
+                               info)
         if rule.once:
             self.fired_rules.add(rule.id)
         info["clarification_rule_id"] = rule.id

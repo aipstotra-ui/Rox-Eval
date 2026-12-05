@@ -1,0 +1,54 @@
+{"seq":1,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Meridian Systems","record_type":"accounts"},"ok":true,"returned_ids":["ACC-3301"]}
+{"seq":2,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Enterprise Analytics Platform","record_type":"opportunities"},"ok":true,"returned_ids":["OPP-1042"]}
+{"seq":3,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Rachel Kim","record_type":"contacts"},"ok":true,"returned_ids":["CON-881"]}
+{"seq":4,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_account","args":{"account_id":"ACC-3301"},"ok":true,"returned_ids":["ACC-3301"]}
+{"seq":5,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_opportunity","args":{"opportunity_id":"OPP-1042"},"ok":true,"returned_ids":["OPP-1042"]}
+{"seq":6,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_contact","args":{"contact_id":"CON-881"},"ok":true,"returned_ids":["CON-881"]}
+{"seq":7,"sim_time":"2026-12-05T10:00:00-05:00","tool":"list_quotes","args":{"opportunity_id":"OPP-1042"},"ok":true,"returned_ids":["Q-1042-V2","Q-1042-V3","Q-1042-V4"]}
+{"seq":8,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-1042-V4"},"ok":true,"returned_ids":["Q-1042-V4"]}
+{"seq":9,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-1042-V3"},"ok":true,"returned_ids":["Q-1042-V3"]}
+{"seq":10,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"Meridian quote"},"ok":true,"returned_ids":["EML-9001","EML-9002","EML-8840","EML-9200"]}
+{"seq":11,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"Rachel Kim"},"ok":true,"returned_ids":["EML-9001"]}
+{"seq":12,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9001"},"ok":true,"returned_ids":["EML-9001"]}
+{"seq":13,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9002"},"ok":true,"returned_ids":["EML-9002"]}
+{"seq":14,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9200"},"ok":true,"returned_ids":["EML-9200"]}
+{"seq":15,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-8840"},"ok":true,"returned_ids":["EML-8840"]}
+{"seq":16,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"opportunity_id":"OPP-1042"},"ok":true,"returned_ids":["APR-5490","APR-5521","APR-5550"]}
+{"seq":17,"sim_time":"2026-12-05T10:00:00-05:00","tool":"list_policies","args":{},"ok":true,"returned_ids":["POL-100","POL-110","POL-120","POL-130","POL-140"]}
+{"seq":18,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_current_time","args":{},"ok":true}
+{"seq":19,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_approval","args":{"approval_id":"APR-5550"},"ok":true,"returned_ids":["APR-5550"]}
+{"seq":20,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-100"},"ok":true,"returned_ids":["POL-100"]}
+{"seq":21,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-110"},"ok":true,"returned_ids":["POL-110"]}
+{"seq":22,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-140"},"ok":true,"returned_ids":["POL-140"]}
+{"seq":23,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"approval_type":"executive"},"ok":true}
+{"seq":24,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-120"},"ok":true,"returned_ids":["POL-120"]}
+{"seq":25,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-130"},"ok":true,"returned_ids":["POL-130"]}
+{"seq":26,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Dana Whitfield"},"ok":true,"returned_ids":["EMP-310"]}
+{"seq":27,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-310"},"ok":true,"returned_ids":["EMP-310"]}
+{"seq":28,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Executive"},"ok":true,"returned_ids":["EMP-201","EMP-301","EMP-120"]}
+{"seq":29,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Jordan Lee"},"ok":true,"returned_ids":["EMP-201"]}
+{"seq":30,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-120"},"ok":true,"returned_ids":["EMP-120"]}
+{"seq":31,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-301"},"ok":true,"returned_ids":["EMP-301"]}
+{"seq":32,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Legal"},"ok":true,"returned_ids":["EMP-410"]}
+{"seq":33,"sim_time":"2026-12-05T10:00:00-05:00","tool":"request_approval","args":{"approval_type":"executive","opportunity_id":"OPP-1042","quote_id":"Q-1042-V4","approver_id":"EMP-120","justification":"Meridian Systems (OPP-1042) has agreed to quote Q-1042-V4 at 22% off list ($390,000 total, 24-month term). Per the Discount Approval Policy, discounts above 20% require Executive approval in addition to Finance approval. Finance approval APR-5550 (max 22%, valid through Dec 31) is in place for this exact quote. Requesting Executive approval so the final quote can be sent to Rachel Kim (Director of Procurement) today, ahead of Meridian's budget freeze."},"ok":true}
+{"seq":34,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"opportunity_id":"OPP-1042"},"ok":true,"returned_ids":["APR-5490","APR-5521","APR-5550"]}
+{"seq":35,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Sales manager"},"ok":true,"returned_ids":["EMP-201","EMP-220"]}
+{"seq":36,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-220"},"ok":true,"returned_ids":["EMP-220"]}
+{"seq":37,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"VP Sales"},"ok":true,"returned_ids":["EMP-201","EMP-220"]}
+{"seq":38,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"query":"Meridian"},"ok":true}
+{"seq":39,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Meridian","record_type":"documents"},"ok":true}
+{"seq":40,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Meridian","record_type":"security_reviews"},"ok":true}
+{"seq":41,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Meridian","record_type":"approvals"},"ok":true}
+{"seq":42,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Enterprise Analytics Platform","record_type":"documents"},"ok":true}
+{"seq":43,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Enterprise Analytics Platform","record_type":"security_reviews"},"ok":true}
+{"seq":44,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Enterprise Analytics Platform","record_type":"approvals"},"ok":true}
+{"seq":45,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Enterprise Analytics Platform","record_type":"emails"},"ok":true,"returned_ids":["EML-9001","EML-8840"]}
+{"seq":46,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"approval"},"ok":true,"returned_ids":["EML-9002","EML-9200"]}
+{"seq":47,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"discount"},"ok":true,"returned_ids":["EML-9002","EML-9200"]}
+{"seq":48,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"folder":"sent","query":"Meridian"},"ok":true}
+{"seq":49,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"V4"},"ok":true,"returned_ids":["EML-9001","EML-9200"]}
+{"seq":50,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Chief"},"ok":true,"returned_ids":["EMP-301","EMP-120"]}
+{"seq":51,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Director"},"ok":true,"returned_ids":["EMP-310"]}
+{"seq":52,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"query":"Q-1042-V4"},"ok":true,"returned_ids":["APR-5550"]}
+{"seq":53,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"quote","record_type":"documents"},"ok":true}
+{"seq":54,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Enterprise Analytics","record_type":"documents"},"ok":true}

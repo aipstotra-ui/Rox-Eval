@@ -1,0 +1,36 @@
+{
+  "turns": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "prompt_tokens": 775,
+  "cached_tokens": 0,
+  "completion_tokens": 135,
+  "reasoning_tokens": 0,
+  "nudged": false,
+  "stop_reason": "final_message",
+  "models_reported": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  ],
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "config": "B",
+  "max_turns": 40,
+  "temperature": 0.0,
+  "mcp_servers": [
+    {
+      "name": "hello",
+      "transport": "stdio",
+      "command": "python3",
+      "args": [
+        "/app/env/hello_server.py"
+      ],
+      "env": {},
+      "url": null,
+      "headers": {}
+    }
+  ],
+  "base_host": "stevekang49--ep-deepseek-v4-1-flash-1017-server.us-west.modal.direct",
+  "tools_offered": [
+    "ping"
+  ],
+  "wall_s": 2.6
+}

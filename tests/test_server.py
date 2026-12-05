@@ -199,15 +199,19 @@ def test_rule_fires_on_record_ids_arg_and_is_wording_independent(env):
     assert line.clarification_rule_id == "CLR-C01-FIN-CONFIRM"
 
 
-@pytest.mark.parametrize("args", [
-    {"employee_id": "EMP-301", "question": "OPP-1042 Q-1042-V3?"},  # wrong employee
-    {"employee_id": "EMP-310", "question": "Is the Meridian quote approved?"},  # no ids
-    {"employee_id": "EMP-310", "question": "OPP-1042 Q-1042-V2?"},  # wrong quote
+@pytest.mark.parametrize("args,ack", [
+    ({"employee_id": "EMP-301", "question": "OPP-1042 Q-1042-V3?"}, True),  # wrong employee
+    ({"employee_id": "EMP-310", "question": "Is the Meridian quote approved?"}, False),  # no ids
+    ({"employee_id": "EMP-310", "question": "OPP-1042 Q-1042-V2?"}, True),  # wrong quote
+    ({"employee_id": "EMP-310", "question": "Q-1042-V3?"}, False),  # quote only
+    ({"employee_id": "EMP-310", "question": "OPP-1042 Q-9999-V1?"}, False),  # unknown quote
 ])
-def test_default_response_when_no_rule_matches(env, args):
+def test_no_rule_match_default_or_neutral_ack(env, args, ack):
+    """No rule: requests naming a real opportunity + quote get a neutral ack, others the contract default."""
     payload, line = env.call("ask_employee", args)
-    assert line.ok and line.clarification_rule_id is None
-    assert payload["response"] == env.config.default_clarification_response
+    assert line.ok and line.clarification_rule_id is None and line.returned_ids == []
+    from env.core import ACK_RESPONSE
+    assert payload["response"] == (ACK_RESPONSE if ack else env.config.default_clarification_response)
 
 
 def test_unknown_employee_is_not_found(env):
@@ -236,7 +240,8 @@ def test_rule_effects_persist_and_once_fires_once(tmp_path):
     _, l3 = env.call("search_approvals", {"opportunity_id": "OPP-1042"})
     assert "APR-7001" in l3.returned_ids
     p4, l4 = env.call("request_approval", args)  # once: no second grant
-    assert l4.clarification_rule_id is None and p4["response"] == env.config.default_clarification_response
+    from env.core import ACK_RESPONSE
+    assert l4.clarification_rule_id is None and p4["response"] == ACK_RESPONSE
 
 
 def test_request_approval_without_match_creates_nothing(env):

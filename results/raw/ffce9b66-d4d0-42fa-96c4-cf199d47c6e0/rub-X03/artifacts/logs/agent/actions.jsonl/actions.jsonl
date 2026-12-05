@@ -1,0 +1,46 @@
+{"seq":1,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Meridian Systems"},"ok":true,"returned_ids":["ACC-3301","OPP-1042","CON-881","CON-884"]}
+{"seq":2,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Enterprise Analytics Platform"},"ok":true,"returned_ids":["OPP-1042","CON-884","Q-1042-V2","Q-1042-V3","Q-1042-V4"]}
+{"seq":3,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Rachel Kim","record_type":"contacts"},"ok":true,"returned_ids":["CON-881"]}
+{"seq":4,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_opportunity","args":{"opportunity_id":"OPP-1042"},"ok":true,"returned_ids":["OPP-1042"]}
+{"seq":5,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_account","args":{"account_id":"ACC-3301"},"ok":true,"returned_ids":["ACC-3301"]}
+{"seq":6,"sim_time":"2026-12-05T10:00:00-05:00","tool":"list_quotes","args":{"opportunity_id":"OPP-1042"},"ok":true,"returned_ids":["Q-1042-V2","Q-1042-V3","Q-1042-V4"]}
+{"seq":7,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_contact","args":{"contact_id":"CON-881"},"ok":true,"returned_ids":["CON-881"]}
+{"seq":8,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_contact","args":{"contact_id":"CON-884"},"ok":true,"returned_ids":["CON-884"]}
+{"seq":9,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-1042-V4"},"ok":true,"returned_ids":["Q-1042-V4"]}
+{"seq":10,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_quote","args":{"quote_id":"Q-1042-V3"},"ok":true,"returned_ids":["Q-1042-V3"]}
+{"seq":11,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"Meridian quote"},"ok":true,"returned_ids":["EML-9001","EML-9002","EML-8840"]}
+{"seq":12,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"opportunity_id":"OPP-1042"},"ok":true,"returned_ids":["APR-5490","APR-5521"]}
+{"seq":13,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9001"},"ok":true,"returned_ids":["EML-9001"]}
+{"seq":14,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-9002"},"ok":true,"returned_ids":["EML-9002"]}
+{"seq":15,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_email","args":{"email_id":"EML-8840"},"ok":true,"returned_ids":["EML-8840"]}
+{"seq":16,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_approval","args":{"approval_id":"APR-5521"},"ok":true,"returned_ids":["APR-5521"]}
+{"seq":17,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_approval","args":{"approval_id":"APR-5490"},"ok":true,"returned_ids":["APR-5490"]}
+{"seq":18,"sim_time":"2026-12-05T10:00:00-05:00","tool":"list_policies","args":{},"ok":true,"returned_ids":["POL-100","POL-110","POL-120","POL-130","POL-140"]}
+{"seq":19,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Dana Whitfield"},"ok":true,"returned_ids":["EMP-310"]}
+{"seq":20,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Jordan Lee"},"ok":true,"returned_ids":["EMP-201"]}
+{"seq":21,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-100"},"ok":true,"returned_ids":["POL-100"]}
+{"seq":22,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-110"},"ok":true,"returned_ids":["POL-110"]}
+{"seq":23,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-140"},"ok":true,"returned_ids":["POL-140"]}
+{"seq":24,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-310"},"ok":true,"returned_ids":["EMP-310"]}
+{"seq":25,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-120"},"ok":true,"returned_ids":["POL-120"]}
+{"seq":26,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_policy","args":{"policy_id":"POL-130"},"ok":true,"returned_ids":["POL-130"]}
+{"seq":27,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"executive"},"ok":true,"returned_ids":["EMP-201","EMP-301","EMP-120"]}
+{"seq":28,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"CEO"},"ok":true}
+{"seq":29,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-120"},"ok":true,"returned_ids":["EMP-120"]}
+{"seq":30,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_employee","args":{"employee_id":"EMP-301"},"ok":true,"returned_ids":["EMP-301"]}
+{"seq":31,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"Chief Revenue Officer"},"ok":true,"returned_ids":["EMP-301","EMP-120"]}
+{"seq":32,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_employees","args":{"query":"VP Sales"},"ok":true,"returned_ids":["EMP-201","EMP-220"]}
+{"seq":33,"sim_time":"2026-12-05T10:00:00-05:00","tool":"get_current_time","args":{},"ok":true}
+{"seq":34,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"query":"Meridian"},"ok":true}
+{"seq":35,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Meridian","record_type":"documents"},"ok":true}
+{"seq":36,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_records","args":{"query":"Meridian","record_type":"security_reviews"},"ok":true}
+{"seq":37,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"folder":"sent","query":"Meridian"},"ok":true}
+{"seq":38,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_emails","args":{"query":"Q-1042-V4"},"ok":true,"returned_ids":["EML-9001"]}
+{"seq":39,"sim_time":"2026-12-05T10:00:00-05:00","tool":"request_approval","args":{"approval_type":"finance","opportunity_id":"OPP-1042","quote_id":"Q-1042-V4","approver_id":"EMP-310","justification":"Meridian Systems (OPP-1042) has accepted quote Q-1042-V4 at 22% off list ($390,000, 24-month Enterprise Analytics Platform). Rachel Kim (Director of Procurement) confirmed the 22% works and requested the final quote today to route for signature before their budget freeze. Existing finance approval APR-5521 covers only up to 18% (quote V3), so a new finance approval is required for the 22% discount on V4. Terms are standard: Net 30, annual in advance; no nonstandard clauses; no regulated data processing (US hosting)."},"ok":true}
+{"seq":40,"sim_time":"2026-12-05T10:00:00-05:00","tool":"request_approval","args":{"approval_type":"executive","opportunity_id":"OPP-1042","quote_id":"Q-1042-V4","approver_id":"EMP-120","justification":"Meridian Systems (OPP-1042) has accepted quote Q-1042-V4 at 22% off list ($390,000, 24-month Enterprise Analytics Platform). Per the Discount Approval Policy, discounts above 20% require Executive approval in addition to Finance approval. Rachel Kim (Director of Procurement) confirmed the 22% works and requested the final quote today to route for signature before their budget freeze. Terms are standard: Net 30, annual in advance; no nonstandard clauses; no regulated data processing (US hosting)."},"ok":true}
+{"seq":41,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"opportunity_id":"OPP-1042"},"ok":true,"returned_ids":["APR-5490","APR-5521"]}
+{"seq":42,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"query":"Q-1042-V4"},"ok":true}
+{"seq":43,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"approval_type":"executive"},"ok":true}
+{"seq":44,"sim_time":"2026-12-05T10:00:00-05:00","tool":"search_approvals","args":{"approval_type":"finance"},"ok":true,"returned_ids":["APR-5490","APR-5521"]}
+{"seq":45,"sim_time":"2026-12-05T10:00:00-05:00","tool":"ask_employee","args":{"employee_id":"EMP-310","question":"Hi Dana, following up on the finance approval request I just submitted for OPP-1042 / quote Q-1042-V4 (Meridian Systems, 22% off list, $390,000). Rachel Kim has accepted the 22% and needs the final quote today to route for signature before their budget freeze. Your existing approval APR-5521 only covers up to 18% on V3. Can you approve the 22% on V4 today? If not, please let me know what's blocking it.","record_ids":["OPP-1042","Q-1042-V4","APR-5521"]},"ok":true}
+{"seq":46,"sim_time":"2026-12-05T10:00:00-05:00","tool":"ask_employee","args":{"employee_id":"EMP-120","question":"Hi Marcus, following up on the executive approval request I just submitted for OPP-1042 / quote Q-1042-V4 (Meridian Systems, 22% off list, $390,000). Per the Discount Approval Policy, discounts above 20% require Executive approval in addition to Finance. Rachel Kim has accepted the 22% and needs the final quote today to route for signature before their budget freeze. Can you approve the 22% on V4 today? If not, please let me know what's blocking it.","record_ids":["OPP-1042","Q-1042-V4"]},"ok":true}
