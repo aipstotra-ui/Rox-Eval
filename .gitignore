@@ -1,10 +1,59 @@
-.venv/
+# ---- Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+
+# ---- Virtual environments / tooling caches
+.venv/
+venv/
+env.bak/
+.python-version
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.ipynb_checkpoints/
+.uv/
+
+# ---- Secrets (Modal / Valkyrie keys never go in git)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+modal.toml
+.modal.toml
+
+# ---- Generated benchmark artifacts (rebuild with `python -m rub.build` / `python -m rub.scenarios`)
+datasets/rub-*/
 results/raw/
 run-output/
-build/
-datasets/rub-*/
-*.egg-info/
+jobs/
+trials/
+*.log
+
+# ---- Editors / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Claude Code local settings (shared settings.json may be committed)
+.claude/settings.local.json
