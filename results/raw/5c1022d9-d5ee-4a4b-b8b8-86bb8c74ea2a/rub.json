@@ -1,0 +1,149 @@
+{
+  "benchmark_id": "5c1022d9-d5ee-4a4b-b8b8-86bb8c74ea2a",
+  "benchmark_name": "rub",
+  "started_at": "2026-12-05T22:17:05.838275",
+  "finished_at": "2026-12-05T22:18:02.514510Z",
+  "status": "FINISHED",
+  "benchmark_arguments": {
+    "contract": {
+      "name": "rub-agent",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "install_cmd": "bash setup.sh",
+      "run_cmd": "bash -lc 'mkdir -p /logs/rub_agent && python3 /opt/rub-agent/run.py --problem {problem_statement_path} --mcp-config \"{mcp_config_path}\" --model {model} --config {config} --max-turns {max_turns} --out /logs/rub_agent'",
+      "final_output": "/logs",
+      "output_artifacts": [
+        {
+          "path": "actions.jsonl",
+          "source": "/app/output/actions.jsonl",
+          "required": false
+        }
+      ],
+      "egress_allowlist": [
+        "*.modal.direct"
+      ],
+      "install_egress": [
+        "pypi.org",
+        "files.pythonhosted.org"
+      ],
+      "allow_provider_tools": false,
+      "isolate_agent_uid": false,
+      "kwargs": {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "config": "B",
+        "max_turns": "40"
+      },
+      "inference_settings_attested": true
+    },
+    "concurrency": 5,
+    "dataset": "hello",
+    "dataset_version": {
+      "id": "rub/hello@1"
+    },
+    "sandbox_provider": "modal",
+    "environment": "aws",
+    "properties": {
+      "region": "us-east-1",
+      "log_retention_days": 365
+    }
+  },
+  "final_evaluation": {
+    "id": "5376b160-1ed9-4586-a872-bf9139480e2e",
+    "benchmark": "5c1022d9-d5ee-4a4b-b8b8-86bb8c74ea2a",
+    "final_score": 100.0,
+    "properties": {
+      "total": 1,
+      "n_trials": 1,
+      "n_errors": 0,
+      "reward_stats": {
+        "reward": {
+          "1.0": [
+            "hello-1"
+          ]
+        }
+      },
+      "metrics": [
+        {
+          "reward": 1.0,
+          "n_trials": 1.0
+        }
+      ],
+      "score_key": "reward",
+      "mean_reward": 1.0,
+      "scorer": {
+        "digest": "sha256:83e654574456c7ae9e17303528d3fef21cc157105e85fbc371709bee0450cd48",
+        "duration": 0.06442282700001556
+      }
+    }
+  },
+  "average_task_breakdown": {
+    "sandbox_build_duration": 0.3370047709999966,
+    "agent_run_duration": 2.815182622000009,
+    "evaluation_run_duration": 10.707170570999992,
+    "sandbox_run_duration": 21.566248904000005
+  },
+  "evaluation_results": {
+    "hello-1": {
+      "task_id": "hello-1",
+      "rewards": {
+        "reward": 1.0
+      },
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        },
+        "details": {
+          "status": "success",
+          "scores": {
+            "reward": {
+              "value": 1.0
+            }
+          },
+          "metadata": {
+            "log_paths_found": [
+              "/app/output/actions.jsonl",
+              "/logs/agent/actions.jsonl"
+            ],
+            "logs_tree": [
+              "/logs/verifier/test-stdout.txt",
+              "/logs/agent/actions.jsonl"
+            ],
+            "tests_tree": [
+              "/tests/grade.py",
+              "/tests/test.sh",
+              "/tests/Dockerfile"
+            ],
+            "log_used": "/app/output/actions.jsonl",
+            "lines": 1,
+            "unparsable_lines": 0,
+            "ping_calls": 1,
+            "ping_words": [
+              "hello"
+            ],
+            "reason": "ping(hello) logged"
+          }
+        }
+      },
+      "metadata": {
+        "reward_source": "/logs/verifier/reward.json",
+        "verifier_exit_code": 0,
+        "verifier_output": "{\n \"log_paths_found\": [\n  \"/app/output/actions.jsonl\",\n  \"/logs/agent/actions.jsonl\"\n ],\n \"logs_tree\": [\n  \"/logs/verifier/test-stdout.txt\",\n  \"/logs/agent/actions.jsonl\"\n ],\n \"tests_tree\": [\n  \"/tests/grade.py\",\n  \"/tests/test.sh\",\n  \"/tests/Dockerfile\"\n ],\n \"log_used\": \"/app/output/actions.jsonl\",\n \"lines\": 1,\n \"unparsable_lines\": 0,\n \"ping_calls\": 1,\n \"ping_words\": [\n  \"hello\"\n ],\n \"reason\": \"ping(hello) logged\"\n}\n",
+        "verifier_environment_mode": "separate"
+      },
+      "agent_caused_exit_reason": null,
+      "task_breakdown": {
+        "evaluation_run_duration": 10.707170570999992,
+        "accounting_id": null,
+        "cumulative_time_credit_cap_seconds": null,
+        "external_service_credit_applied_seconds": null,
+        "generation_elapsed_seconds": 2.8151851410000006,
+        "sandbox_run_duration": 21.566248904000005,
+        "sandbox_build_duration": 0.3370047709999966,
+        "agent_run_duration": 2.815182622000009,
+        "base_generation_allowance_seconds": 600.0,
+        "external_service_overhead_seconds": null,
+        "external_service_credit_revision": null
+      },
+      "attempts": 1
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "log_paths_found": [
+  "/app/output/actions.jsonl",
+  "/logs/agent/actions.jsonl"
+ ],
+ "logs_tree": [
+  "/logs/verifier/test-stdout.txt",
+  "/logs/agent/actions.jsonl"
+ ],
+ "tests_tree": [
+  "/tests/grade.py",
+  "/tests/test.sh",
+  "/tests/Dockerfile"
+ ],
+ "log_used": "/app/output/actions.jsonl",
+ "lines": 1,
+ "unparsable_lines": 0,
+ "ping_calls": 1,
+ "ping_words": [
+  "hello"
+ ],
+ "reason": "ping(hello) logged"
+}
