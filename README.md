@@ -135,7 +135,7 @@ DeepSeek V4.1 Flash, GLM-5.4 and Muse Spark Open. Exact ids and prices are in [`
 - No unauthorized actions, no infrastructure errors, and every trial ended with a decision.
 - Cost per trial: about $0.09 (Kimi) and $0.01 (DeepSeek).
 
-**Full run** (24 eval tasks × 2 repeats × 4 models, plus a "checklist prompt" variant on the 8 hardest tasks):
+**Full run** (24 eval tasks × 2 repeats × 4 models, plain prompt):
 
 <!-- RESULTS:START -->
 _Full-run results will appear here after `python -m rub.collect` and `python -m analysis.report --readme`._
