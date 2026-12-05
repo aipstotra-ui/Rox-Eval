@@ -35,7 +35,7 @@ valk run start --agent rub-agent --dataset rub/hello --model <id> -s OPENAI_BASE
 
 ## Cost per trial and budget
 
-A full run is **N models × 64 trials** (24 tasks × 2 for config B + 8 × 2 for config C). Budget: the $250 Modal
+The plan was **N models × 64 trials** (24 tasks × 2 for config B + 8 × 2 for config C); the run we did is config B only, N models × 48 trials. Budget: the $250 Modal
 credit, if the hackathon credits are claimed (about $29 left on the Starter plan at 14:45).
 
 Measured on terminal-bench task 0 through Claude Code, a heavier agent than ours. These are only an upper reference:

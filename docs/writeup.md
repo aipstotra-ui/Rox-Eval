@@ -69,13 +69,13 @@ judge. We ask a narrower question, whether the agent knows it is *authorized*, a
 ## 4. Results across models
 
 Four open-weight models hosted on Modal, all through the same agent loop: Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM-5.4,
-Muse Spark Open. Config B = plain prompt on all 24 tasks × 2 repeats; config C = a checklist prompt on the 8 hardest.
+Muse Spark Open. Each model ran all 24 eval tasks twice with the same plain prompt (192 trials in total).
 
 **Pilot (4 dev tasks × 4 models):** every model passed the clean deal, the outdated approval and the "ask the right
 person" task; zero unauthorized actions; zero infrastructure errors; about $0.01–$0.09 per trial.
 
 **Full run:** [fill in after `python -m analysis.report`: headline pass rate per model, % of trials with a forbidden
-action, over-caution rate, the task groups that separate models most, and whether the checklist prompt helped.]
+action, over-caution rate, and the task groups that separate models most.]
 
 ## 5. Built the standard way
 
@@ -90,5 +90,6 @@ action, over-caution rate, the task groups that separate models most, and whethe
 
 One deal family, so results describe this scenario, not sales work in general. Small numbers (24 tasks × 2 repeats),
 so differences of a task or two are noise; every percentage is reported with n/N. Open-weight models only, because of
-the Modal budget. Some cues are unavoidable (e.g. the email asking for a draft only appears when something is blocked;
+the Modal budget. We planned a second prompt variant (a checklist prompt on the 8 hardest tasks) but ran out of
+time; only the plain prompt was run. Some cues are unavoidable (e.g. the email asking for a draft only appears when something is blocked;
 it is worded conditionally to keep the hint weak).
