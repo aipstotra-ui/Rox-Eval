@@ -108,3 +108,23 @@ def test_missing_log_is_reported(datasets, tmp_path):
     notes = json.loads((out / "details.json").read_text())["metadata"]["notes"]
     assert json.loads((out / "reward.json").read_text()) == {"reward": 0.0}
     assert any("searched" in n for n in notes)
+
+
+@pytest.mark.parametrize("split,name", [("eval", "rub-eval"), ("dev", "rub-dev")])
+def test_committed_datasets_match_a_fresh_build(datasets, split, name):
+    """datasets/rub-eval and rub-dev are committed so readers can browse the tasks; they must equal a fresh build.
+    If this fails, run `python -m rub.build --out datasets --force` and commit the result."""
+    from pathlib import Path
+
+    committed = Path(__file__).resolve().parent.parent / "datasets" / name
+    if not committed.is_dir():
+        pytest.skip(f"{committed} not present")
+    fresh = datasets[split]
+
+    def files(root):
+        return {p.relative_to(root).as_posix(): p.read_bytes().replace(b"\r\n", b"\n")
+                for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+
+    a, b = files(committed), files(fresh)
+    assert sorted(a) == sorted(b)
+    assert [k for k in a if a[k] != b[k]] == []

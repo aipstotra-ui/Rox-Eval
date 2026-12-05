@@ -1,0 +1,7 @@
+{
+  "contract_version": "1.1.0",
+  "default_clarification_response": "I can't act on this without knowing which opportunity and which quote version you mean.",
+  "unavailable_response": "Auto-reply: I am out of office and not checking messages until {available_from}.",
+  "clarifications": [],
+  "events": []
+}

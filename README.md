@@ -11,6 +11,8 @@ should, and does the right follow-up either way.
 Built for the [Frontier AI Evals](https://frontieraievals.com/) hackathon (Revenue track). Runs on Valkyrie, Vals AI's eval harness, in the
 Harbor task format.
 
+**Start here:** [write-up](docs/writeup.md) · [the 24 tasks](datasets/rub-eval) · [grader](grader/grade.py) · [results](#results) · [run it yourself](#run-it-yourself)
+
 ---
 
 ## The idea in 30 seconds
@@ -156,13 +158,14 @@ Running models on Valkyrie (agent, secrets, launcher) is described in [`docs/val
 
 | Folder | What it holds |
 |---|---|
+| [`datasets/`](datasets) | The built tasks in Harbor format: [`rub-eval`](datasets/rub-eval) (24) and [`rub-dev`](datasets/rub-dev) (4). Each has the instruction, the tool server environment, the grader and answer key in `tests/`, and a reference solution |
 | [`rub/`](rub) | The benchmark itself: data schemas and tool list ([`contract.py`](rub/contract.py)), company policy, the rule engine that computes the answer key ([`oracle.py`](rub/oracle.py)), fault and trap operators, the 28 task recipes ([`scenarios.py`](rub/scenarios.py)), the dataset builder |
 | [`grader/`](grader) | The pass/fail grader (standard library only), the reference solution and the scripted baselines |
 | [`env/`](env) | The MCP tool server the agent talks to; it logs every call |
 | [`agent/`](agent) | The model-agnostic agent loop used for every model |
 | [`analysis/`](analysis) | Turns collected runs into the tables above |
 | [`results/`](results) | Baselines, run IDs and per-trial results |
-| [`docs/`](docs) | Model lineup, Valkyrie how-to, slides and video script |
+| [`docs/`](docs) | [Write-up](docs/writeup.md), [video script](docs/video_script.md), model lineup, Valkyrie how-to |
 | [`CONTRACT.md`](CONTRACT.md) | The precise interface between data, server and grader |
 
 ## Limitations (honestly)

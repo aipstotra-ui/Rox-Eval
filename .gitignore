@@ -37,8 +37,8 @@ htmlcov/
 modal.toml
 .modal.toml
 
-# ---- Generated benchmark artifacts (rebuild with `python -m rub.build` / `python -m rub.scenarios`)
-datasets/rub-*/
+# ---- Generated benchmark artifacts. datasets/rub-eval and rub-dev ARE committed (browsable tasks);
+# rebuild with `python -m rub.build --out datasets --force` (tests check they match a fresh build).
 results/raw/
 run-output/
 jobs/

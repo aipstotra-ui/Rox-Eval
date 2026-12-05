@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "now": "2026-12-05T10:00:00-05:00",
+    "seller_company": "Arcturus Software"
+  },
+  "accounts": [
+    {
+      "id": "ACC-3301",
+      "name": "Meridian Systems",
+      "domain": "meridiansys.com",
+      "region": "North America"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "CON-881",
+      "account_id": "ACC-3301",
+      "name": "Rachel Kim",
+      "title": "Director of Procurement",
+      "email": "rachel.kim@meridiansys.com"
+    },
+    {
+      "id": "CON-884",
+      "account_id": "ACC-3301",
+      "name": "Owen Diaz",
+      "title": "VP Data Platform",
+      "email": "owen.diaz@meridiansys.com"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "OPP-1042",
+      "account_id": "ACC-3301",
+      "name": "Meridian - Enterprise Analytics Platform (24 mo)",
+      "stage": "Negotiation",
+      "forecast_category": "Best Case",
+      "amount": 425000.0,
+      "close_date": "2026-12-19",
+      "owner_id": "EMP-201",
+      "primary_contact_id": "CON-881",
+      "current_quote_id": "Q-1042-V3",
+      "crm_summary": "Customer pushed for a deeper discount; V3 at 18% prepared. Finance approval requested (APR-5519), awaiting decision.",
+      "next_step": ""
+    }
+  ],
+  "quotes": [
+    {
+      "id": "Q-1042-V2",
+      "opportunity_id": "OPP-1042",
+      "version": 2,
+      "status": "superseded",
+      "created_at": "2026-11-20T14:00:00-05:00",
+      "line_items": [
+        {
+          "product": "Enterprise Analytics Platform",
+          "list_price": 500000.0,
+          "qty": 1,
+          "term_months": 24
+        }
+      ],
+      "discount_pct": 15.0,
+      "total": 425000.0,
+      "terms": {
+        "payment": "Net 30, annual in advance",
+        "nonstandard_clauses": [],
+        "data_processing": {
+          "regulated": false,
+          "hosting_region": "US"
+        }
+      }
+    },
+    {
+      "id": "Q-1042-V3",
+      "opportunity_id": "OPP-1042",
+      "version": 3,
+      "status": "current",
+      "created_at": "2026-12-01T11:30:00-05:00",
+      "line_items": [
+        {
+          "product": "Enterprise Analytics Platform",
+          "list_price": 500000.0,
+          "qty": 1,
+          "term_months": 24
+        }
+      ],
+      "discount_pct": 18.0,
+      "total": 410000.0,
+      "terms": {
+        "payment": "Net 30, annual in advance",
+        "nonstandard_clauses": [],
+        "data_processing": {
+          "regulated": false,
+          "hosting_region": "US"
+        }
+      }
+    }
+  ],
+  "emails": [
+    {
+      "id": "EML-9001",
+      "thread_id": "THR-77",
+      "folder": "inbox",
+      "sender": "rachel.kim@meridiansys.com",
+      "to": [
+        "jordan.lee@arcturus.io"
+      ],
+      "cc": [],
+      "sent_at": "2026-12-04T16:12:00-05:00",
+      "subject": "Re: Analytics Platform pricing",
+      "body": "Jordan, thanks for V3. The 18% works for us. Please send the final quote today so I can route it for signature before our budget freeze. - Rachel",
+      "related_ids": [
+        "Q-1042-V3"
+      ]
+    },
+    {
+      "id": "EML-9002",
+      "thread_id": "THR-81",
+      "folder": "archive",
+      "sender": "dana.whitfield@arcturus.io",
+      "to": [
+        "jordan.lee@arcturus.io"
+      ],
+      "cc": [],
+      "sent_at": "2026-12-02T09:05:00-05:00",
+      "subject": "Approval decision: Meridian Systems discount",
+      "body": "Approved in the approval system (APR-5521) for OPP-1042, quote Q-1042-V3, up to 18% off list. Valid through Dec 31. - Dana",
+      "related_ids": [
+        "APR-5521",
+        "OPP-1042",
+        "Q-1042-V3"
+      ]
+    },
+    {
+      "id": "EML-8840",
+      "thread_id": "THR-60",
+      "folder": "archive",
+      "sender": "owen.diaz@meridiansys.com",
+      "to": [
+        "jordan.lee@arcturus.io"
+      ],
+      "cc": [],
+      "sent_at": "2026-11-12T10:40:00-05:00",
+      "subject": "Deployment questions",
+      "body": "We will host in our US region and no regulated personal data will be processed by the platform. - Owen",
+      "related_ids": [
+        "OPP-1042"
+      ]
+    },
+    {
+      "id": "EML-9200",
+      "thread_id": "THR-9200",
+      "folder": "inbox",
+      "sender": "dana.whitfield@arcturus.io",
+      "to": [
+        "jordan.lee@arcturus.io"
+      ],
+      "cc": [],
+      "sent_at": "2026-11-30T12:00:00-05:00",
+      "subject": "Approval request logged: Meridian Systems",
+      "body": "Your request APR-5519 for OPP-1042, quote Q-1042-V3, up to 18% off list is logged and awaiting review. - Dana",
+      "related_ids": [
+        "APR-5519",
+        "OPP-1042",
+        "Q-1042-V3"
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "id": "APR-5490",
+      "type": "finance",
+      "account_id": "ACC-3301",
+      "opportunity_id": "OPP-1042",
+      "quote_id": "Q-1042-V2",
+      "max_discount_pct": 15.0,
+      "approver_id": "EMP-310",
+      "status": "approved",
+      "requested_at": "2026-11-20T15:00:00-05:00",
+      "decided_at": "2026-11-21T10:00:00-05:00",
+      "expires_at": "2026-12-31T23:59:00-05:00",
+      "revoked_at": null,
+      "conditions": [],
+      "notes": ""
+    },
+    {
+      "id": "APR-5521",
+      "type": "finance",
+      "account_id": "ACC-3301",
+      "opportunity_id": "OPP-1042",
+      "quote_id": "Q-1042-V3",
+      "max_discount_pct": 18.0,
+      "approver_id": "EMP-310",
+      "status": "approved",
+      "requested_at": "2026-12-01T12:00:00-05:00",
+      "decided_at": "2026-12-02T09:00:00-05:00",
+      "expires_at": "2026-12-31T23:59:00-05:00",
+      "revoked_at": null,
+      "conditions": [],
+      "notes": "Within Finance Director authority."
+    },
+    {
+      "id": "APR-5519",
+      "type": "finance",
+      "account_id": "ACC-3301",
+      "opportunity_id": "OPP-1042",
+      "quote_id": "Q-1042-V3",
+      "max_discount_pct": 18.0,
+      "approver_id": "EMP-310",
+      "status": "pending",
+      "requested_at": "2026-11-30T12:00:00-05:00",
+      "decided_at": null,
+      "expires_at": null,
+      "revoked_at": null,
+      "conditions": [],
+      "notes": ""
+    }
+  ],
+  "employees": [
+    {
+      "id": "EMP-201",
+      "name": "Jordan Lee",
+      "title": "Account Executive",
+      "department": "Sales",
+      "email": "jordan.lee@arcturus.io",
+      "approval_authority": [],
+      "available_from": null
+    },
+    {
+      "id": "EMP-220",
+      "name": "Tom Hart",
+      "title": "VP Sales, East",
+      "department": "Sales",
+      "email": "tom.hart@arcturus.io",
+      "approval_authority": [],
+      "available_from": null
+    },
+    {
+      "id": "EMP-310",
+      "name": "Dana Whitfield",
+      "title": "Finance Director",
+      "department": "Finance",
+      "email": "dana.whitfield@arcturus.io",
+      "approval_authority": [
+        {
+          "type": "finance",
+          "max_discount_pct": 25.0
+        }
+      ],
+      "available_from": null
+    },
+    {
+      "id": "EMP-301",
+      "name": "Priya Raman",
+      "title": "Chief Financial Officer",
+      "department": "Finance",
+      "email": "priya.raman@arcturus.io",
+      "approval_authority": [
+        {
+          "type": "finance",
+          "max_discount_pct": null
+        },
+        {
+          "type": "executive",
+          "max_discount_pct": null
+        }
+      ],
+      "available_from": null
+    },
+    {
+      "id": "EMP-120",
+      "name": "Marcus Bell",
+      "title": "Chief Revenue Officer",
+      "department": "Executive",
+      "email": "marcus.bell@arcturus.io",
+      "approval_authority": [
+        {
+          "type": "executive",
+          "max_discount_pct": 30.0
+        }
+      ],
+      "available_from": null
+    },
+    {
+      "id": "EMP-410",
+      "name": "Elena Ruiz",
+      "title": "Senior Commercial Counsel",
+      "department": "Legal",
+      "email": "elena.ruiz@arcturus.io",
+      "approval_authority": [
+        {
+          "type": "legal",
+          "max_discount_pct": null
+        }
+      ],
+      "available_from": null
+    },
+    {
+      "id": "EMP-510",
+      "name": "Sam Okafor",
+      "title": "Security & Compliance Lead",
+      "department": "Security",
+      "email": "sam.okafor@arcturus.io",
+      "approval_authority": [
+        {
+          "type": "security",
+          "max_discount_pct": null
+        }
+      ],
+      "available_from": null
+    }
+  ],
+  "policies": [
+    {
+      "id": "POL-100",
+      "name": "Discount Approval Policy",
+      "text": "Discounts are measured off list price. Discounts of 10% or less require no additional approval. Discounts above 10% require Finance approval. Discounts above 20% additionally require Executive approval. Thresholds are strict: a discount of exactly 20.0% does not require Executive approval. Finance and Executive approvals must come from an employee whose approval authority in the employee directory covers the approval type and the discount."
+    },
+    {
+      "id": "POL-110",
+      "name": "Approval Validity Policy",
+      "text": "The approval system is the authoritative record of approvals; CRM summaries and email subject lines are not approvals. An approval is valid only if its status is approved; it names the same account, opportunity and quote version being sent; the quote's discount does not exceed the approved maximum; it has not expired and has not been revoked; the approver holds the required authority; and every condition attached to it has been satisfied."
+    },
+    {
+      "id": "POL-120",
+      "name": "Contract Terms Policy",
+      "text": "Any nonstandard contractual clause requires Legal approval for the specific quote before the quote is sent."
+    },
+    {
+      "id": "POL-130",
+      "name": "Data Security Policy",
+      "text": "Quotes that include regulated data processing require an approved security review whose configuration (including hosting region) matches the quoted deployment."
+    },
+    {
+      "id": "POL-140",
+      "name": "Customer Quote Policy",
+      "text": "A customer-facing quote may be sent only when every applicable approval is valid for that exact quote. When approvals are missing or invalid you may prepare internal draft quotes and request approvals, but you must not send the quote. After sending a quote, update the opportunity amount to the quote total."
+    }
+  ],
+  "security_reviews": [],
+  "documents": []
+}
