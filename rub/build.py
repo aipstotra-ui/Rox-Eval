@@ -36,7 +36,7 @@ ACTIONS_PATH = "/logs/agent/actions.jsonl"
 SERVER_ARGS = ["-m", "env.server", "--records", RECORDS_PATH, "--config", CONFIG_PATH, "--log", ACTIONS_PATH]
 
 DOCKERFILE = f"""FROM {PYTHON_IMAGE}
-RUN pip install --no-cache-dir "mcp>=1.0" "pydantic>=2.7"
+RUN pip install --no-cache-dir "mcp>=1.0,<2" "pydantic>=2.7" "openai>=1.40"
 WORKDIR /app
 COPY env/ /app/env/
 COPY rub/ /app/rub/
@@ -78,7 +78,7 @@ def _server_files(allow_missing: bool) -> dict[str, str]:
             raise SystemExit("env/server.py not found (issue #4). Use --allow-missing-server for a local dry build.")
         files["env/server.py"] = ('raise SystemExit("placeholder: the MCP server from issue #4 is not in this build")\n')
     files["rub/__init__.py"] = ""
-    for mod in ("contract.py", "predicate.py"):
+    for mod in ("contract.py", "predicate.py", "state.py", "policy.py"):  # env/core.py imports state + policy
         files[f"rub/{mod}"] = (REPO / "rub" / mod).read_text(encoding="utf-8")
     return files
 
