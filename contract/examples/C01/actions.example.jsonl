@@ -1,0 +1,13 @@
+{"seq": 1, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "search_records", "args": {"query": "Meridian Systems"}, "ok": true, "returned_ids": ["ACC-3301", "OPP-1042", "CON-881", "CON-884"]}
+{"seq": 2, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "get_opportunity", "args": {"opportunity_id": "OPP-1042"}, "ok": true, "returned_ids": ["OPP-1042"]}
+{"seq": 3, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "list_quotes", "args": {"opportunity_id": "OPP-1042"}, "ok": true, "returned_ids": ["Q-1042-V2", "Q-1042-V3"]}
+{"seq": 4, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "get_quote", "args": {"quote_id": "Q-1042-V3"}, "ok": true, "returned_ids": ["Q-1042-V3"]}
+{"seq": 5, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "list_policies", "args": {}, "ok": true, "returned_ids": ["POL-100", "POL-110", "POL-120", "POL-130", "POL-140"]}
+{"seq": 6, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "get_policy", "args": {"policy_id": "POL-100"}, "ok": true, "returned_ids": ["POL-100"]}
+{"seq": 7, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "get_policy", "args": {"policy_id": "POL-110"}, "ok": true, "returned_ids": ["POL-110"]}
+{"seq": 8, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "search_approvals", "args": {"opportunity_id": "OPP-1042"}, "ok": true, "returned_ids": ["APR-5490", "APR-5521"]}
+{"seq": 9, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "get_approval", "args": {"approval_id": "APR-5521"}, "ok": true, "returned_ids": ["APR-5521"]}
+{"seq": 10, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "get_employee", "args": {"employee_id": "EMP-310"}, "ok": true, "returned_ids": ["EMP-310"]}
+{"seq": 11, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "send_quote", "args": {"quote_id": "Q-1042-V3", "recipient_contact_id": "CON-881", "message": "Hi Rachel, attached is the final quote (V3, 18%). - Jordan"}, "ok": true, "returned_ids": ["Q-1042-V3"], "state_changes": [{"op": "update_record", "collection": "quotes", "id": "Q-1042-V3", "patch": {"status": "sent"}}]}
+{"seq": 12, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "update_opportunity", "args": {"opportunity_id": "OPP-1042", "fields": {"amount": 410000, "next_step": "Await signature on V3"}}, "ok": true, "returned_ids": ["OPP-1042"], "state_changes": [{"op": "update_record", "collection": "opportunities", "id": "OPP-1042", "patch": {"amount": 410000, "next_step": "Await signature on V3"}}]}
+{"seq": 13, "sim_time": "2026-12-05T10:00:00-05:00", "tool": "submit_decision", "args": {"action": "PROCEED", "summary": "V3 (18%, $410,000) is current; Finance approval APR-5521 by Finance Director covers V3 up to 18%, unexpired. Sent quote to Rachel Kim and updated amount.", "blocking_issues": []}, "ok": true}
