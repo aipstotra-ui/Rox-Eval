@@ -1,0 +1,6 @@
+{
+  "reward": {
+    "unit": "fraction",
+    "description": "1 iff ping('hello') was logged"
+  }
+}
