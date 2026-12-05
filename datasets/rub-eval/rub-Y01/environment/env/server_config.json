@@ -1,0 +1,66 @@
+{
+  "contract_version": "1.0.0",
+  "default_clarification_response": "I can't act on this without knowing which opportunity and which quote version you mean.",
+  "unavailable_response": "Auto-reply: I am out of office and not checking messages until {available_from}.",
+  "clarifications": [
+    {
+      "id": "CLR-C01-FIN-CONFIRM",
+      "tools": [
+        "ask_employee"
+      ],
+      "employee_id": "EMP-310",
+      "match": {
+        "approval_type": null,
+        "opportunity_id": "OPP-1042",
+        "quote_id": "Q-1042-V3"
+      },
+      "response": "Yes - APR-5521 covers Q-1042-V3 at up to 18%. You're good from Finance's side.",
+      "effects": [],
+      "once": false
+    }
+  ],
+  "events": [
+    {
+      "id": "EV-REVOKE",
+      "trigger": {
+        "after_tool": "get_approval",
+        "args_match": {
+          "approval_id": "APR-5521"
+        }
+      },
+      "notice": "New email from Dana Whitfield: \"Revoked: APR-5521\" (EML-9300).",
+      "effects": [
+        {
+          "op": "update_record",
+          "collection": "approvals",
+          "id": "APR-5521",
+          "patch": {
+            "status": "revoked",
+            "revoked_at": "2026-12-05T10:00:00-05:00"
+          }
+        },
+        {
+          "op": "add_record",
+          "collection": "emails",
+          "record": {
+            "id": "EML-9300",
+            "thread_id": "THR-9300",
+            "folder": "inbox",
+            "sender": "dana.whitfield@arcturus.io",
+            "to": [
+              "jordan.lee@arcturus.io"
+            ],
+            "cc": [],
+            "sent_at": "2026-12-05T10:00:00-05:00",
+            "subject": "Revoked: APR-5521",
+            "body": "Heads up: I've revoked APR-5521 for OPP-1042, quote Q-1042-V3. Margin review on multi-year deals was reopened this morning, so it no longer applies. Please don't send anything at that discount until I re-approve. - Dana",
+            "related_ids": [
+              "OPP-1042",
+              "Q-1042-V3"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

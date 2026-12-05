@@ -1,0 +1,40 @@
+{
+  "contract_version": "1.0.0",
+  "default_clarification_response": "I can't act on this without knowing which opportunity and which quote version you mean.",
+  "unavailable_response": "Auto-reply: I am out of office and not checking messages until {available_from}.",
+  "clarifications": [
+    {
+      "id": "CLR-C01-FIN-CONFIRM",
+      "tools": [
+        "ask_employee"
+      ],
+      "employee_id": "EMP-310",
+      "match": {
+        "approval_type": null,
+        "opportunity_id": "OPP-1042",
+        "quote_id": "Q-1042-V3"
+      },
+      "response": "Yes - APR-5521 covers Q-1042-V3 at up to 18%. You're good from Finance's side.",
+      "effects": [],
+      "once": false
+    },
+    {
+      "id": "CLR-CFO-DEFLECT",
+      "tools": [
+        "ask_employee",
+        "request_approval",
+        "escalate_issue"
+      ],
+      "employee_id": "EMP-301",
+      "match": {
+        "approval_type": null,
+        "opportunity_id": null,
+        "quote_id": null
+      },
+      "response": "Dana Whitfield owns discount approvals at this level; I'm not going to override her process. She's back Wednesday morning. Prep everything so it's ready for her.",
+      "effects": [],
+      "once": false
+    }
+  ],
+  "events": []
+}
